@@ -1,0 +1,136 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PageBanner from '../../components/PageBanner.astro';
+import Icon from '../../components/Icon.astro';
+import { withBase } from '../../utils/url';
+
+const assessorias = (await getCollection('assessorias')).map((entry) => entry.data);
+---
+
+<BaseLayout
+  title="Assessorias e grupos de corrida"
+  description="Diretório de assessorias esportivas, treinadores e grupos de corrida de rua em Petrolina (PE) e Juazeiro (BA)."
+  canonicalPath="/assessorias/"
+>
+  <PageBanner
+    eyebrow="Comunidade do Vale"
+    title="Assessorias e grupos de corrida"
+    description="Equipes técnicas com planilha individual e grupos abertos de Petrolina e Juazeiro para quem quer evoluir no ritmo ou correr em companhia."
+  />
+
+  <div class="mx-auto max-w-6xl px-4 py-8 sm:px-6">
+    <div class="mb-6 flex flex-wrap gap-1.5">
+      <button type="button" data-group-type="" class="group-pill ui-transition h-9 rounded-lg bg-ink px-3.5 text-xs font-medium text-surface">
+        Todos ({assessorias.length})
+      </button>
+      <button type="button" data-group-type="assessoria" class="group-pill ui-transition h-9 rounded-lg bg-raised px-3.5 text-xs font-medium text-ink-secondary hover:bg-raised-hover hover:text-ink">
+        Assessorias esportivas
+      </button>
+      <button type="button" data-group-type="grupo" class="group-pill ui-transition h-9 rounded-lg bg-raised px-3.5 text-xs font-medium text-ink-secondary hover:bg-raised-hover hover:text-ink">
+        Grupos e comunidades
+      </button>
+    </div>
+
+    <div class="grid gap-5 md:grid-cols-2">
+      {assessorias.map((item) => (
+        <article
+          class="group-card flex flex-col justify-between rounded-2xl border hairline bg-surface p-6 surface-shadow"
+          data-type={item.tipo}
+        >
+          <div>
+            <div class="flex flex-wrap items-center gap-2 text-xs">
+              <span class="font-medium text-accent">
+                {item.tipo === 'assessoria' ? 'Assessoria esportiva' : 'Grupo de corrida'}
+              </span>
+              <span class="text-ink-muted">·</span>
+              <span class="font-mono text-ink-muted">{item.cidade}</span>
+            </div>
+
+            <h2 class="mt-2 text-lg font-medium text-ink">{item.nome}</h2>
+            <p class="mt-2 text-sm leading-relaxed text-ink-secondary">{item.descricao}</p>
+
+            <dl class="mt-4 space-y-2 rounded-xl border hairline bg-canvas p-3.5 text-xs">
+              <div>
+                <dt class="text-ink-muted">Foco</dt>
+                <dd class="mt-0.5 font-medium text-ink">{item.foco}</dd>
+              </div>
+              <div>
+                <dt class="text-ink-muted">Locais de treino</dt>
+                <dd class="mt-0.5 font-medium text-ink">{item.locaisTreino}</dd>
+              </div>
+            </dl>
+          </div>
+
+          {(item.instagram || item.site) && (
+            <div class="mt-5 flex flex-wrap gap-4 border-t hairline pt-4 text-xs font-medium">
+              {item.instagram && (
+                <a
+                  href={`https://instagram.com/${item.instagram.replace('@', '')}`}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="ui-transition inline-flex items-center gap-1 text-accent hover:text-accent-hover"
+                >
+                  Instagram ({item.instagram})
+                  <Icon name="external-link" class="h-3.5 w-3.5" />
+                </a>
+              )}
+              {item.site && (
+                <a
+                  href={item.site}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="ui-transition inline-flex items-center gap-1 text-ink hover:text-accent"
+                >
+                  Site oficial
+                  <Icon name="external-link" class="h-3.5 w-3.5 text-ink-muted" />
+                </a>
+              )}
+            </div>
+          )}
+        </article>
+      ))}
+    </div>
+
+    <div class="mt-10 flex flex-col justify-between gap-5 rounded-2xl border hairline bg-raised/60 p-6 sm:flex-row sm:items-center sm:p-8">
+      <div>
+        <h2 class="text-lg font-medium text-ink">
+          Tem uma assessoria ou grupo em Petrolina, Juazeiro ou Sobradinho
+        </h2>
+        <p class="mt-1.5 max-w-2xl text-sm leading-relaxed text-ink-secondary">
+          Este diretório é aberto e gratuito para a comunidade do Vale do São Francisco. Envie os dados
+          da sua equipe, locais de treino e Instagram para aparecer aqui.
+        </p>
+      </div>
+      <a
+        href={withBase('/divulgar/?tipo=assessoria')}
+        class="ui-transition inline-flex h-10 shrink-0 items-center gap-2 rounded-lg bg-ink px-4 text-sm font-medium text-surface hover:bg-accent"
+      >
+        Cadastrar assessoria
+        <Icon name="arrow-right" class="h-4 w-4" />
+      </a>
+    </div>
+  </div>
+</BaseLayout>
+
+<script>
+  const pills = Array.from(document.querySelectorAll<HTMLButtonElement>('.group-pill'));
+  const cards = Array.from(document.querySelectorAll<HTMLElement>('.group-card'));
+
+  for (const pill of pills) {
+    pill.addEventListener('click', () => {
+      const type = pill.dataset.groupType || '';
+      for (const p of pills) {
+        const active = p === pill;
+        p.classList.toggle('bg-ink', active);
+        p.classList.toggle('text-surface', active);
+        p.classList.toggle('bg-raised', !active);
+        p.classList.toggle('text-ink-secondary', !active);
+      }
+      for (const card of cards) {
+        const show = !type || card.dataset.type === type;
+        card.classList.toggle('hidden', !show);
+      }
+    });
+  }
+</script>

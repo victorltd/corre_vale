@@ -1,0 +1,162 @@
+---
+import type { IconName } from '../utils/icons';
+
+interface Props {
+  name: IconName;
+  class?: string;
+}
+
+const { name, class: className = 'h-4 w-4 shrink-0' } = Astro.props;
+---
+
+<svg
+  class={className}
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.5"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+  aria-hidden="true"
+>
+  {name === 'calendar' && (
+    <>
+      <rect width="18" height="18" x="3" y="4" rx="2" />
+      <path d="M16 2v4M8 2v4M3 10h18" />
+    </>
+  )}
+  {name === 'clock' && (
+    <>
+      <circle cx="12" cy="12" r="9" />
+      <path d="M12 7v5l3 2" />
+    </>
+  )}
+  {name === 'map-pin' && (
+    <>
+      <path d="M20 10c0 5-8 11-8 11s-8-6-8-11a8 8 0 0 1 16 0Z" />
+      <circle cx="12" cy="10" r="3" />
+    </>
+  )}
+  {name === 'external-link' && (
+    <>
+      <path d="M15 3h6v6M10 14 21 3M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" />
+    </>
+  )}
+  {name === 'search' && (
+    <>
+      <circle cx="11" cy="11" r="7" />
+      <path d="m20 20-3.5-3.5" />
+    </>
+  )}
+  {name === 'star' && (
+    <path d="m12 3 2.7 5.5 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.8 1-6.1-4.4-4.3 6.1-.9L12 3Z" />
+  )}
+  {name === 'star-filled' && (
+    <path
+      fill="currentColor"
+      d="m12 3 2.7 5.5 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.8 1-6.1-4.4-4.3 6.1-.9L12 3Z"
+    />
+  )}
+  {name === 'ticket' && (
+    <>
+      <path d="M3 9V7a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v2a3 3 0 0 0 0 6v2a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-2a3 3 0 0 0 0-6Z" />
+      <path d="M13 5v2M13 17v2M13 11v2" />
+    </>
+  )}
+  {name === 'download' && (
+    <>
+      <path d="M12 3v12m0 0-4-4m4 4 4-4M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2" />
+    </>
+  )}
+  {name === 'share' && (
+    <>
+      <circle cx="18" cy="5" r="3" />
+      <circle cx="6" cy="12" r="3" />
+      <circle cx="18" cy="19" r="3" />
+      <path d="m8.6 13.5 6.8 4M15.4 6.5l-6.8 4" />
+    </>
+  )}
+  {name === 'copy' && (
+    <>
+      <rect width="12" height="12" x="9" y="9" rx="2" />
+      <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1" />
+    </>
+  )}
+  {name === 'check' && <path d="m5 12 5 5L20 7" />}
+  {name === 'arrow-left' && <path d="M19 12H5m0 0 6 6m-6-6 6-6" />}
+  {name === 'arrow-right' && <path d="M5 12h14m0 0-6-6m6 6-6 6" />}
+  {name === 'chevron-left' && <path d="m15 18-6-6 6-6" />}
+  {name === 'chevron-right' && <path d="m9 18 6-6-6-6" />}
+  {name === 'compass' && (
+    <>
+      <circle cx="12" cy="12" r="9" />
+      <path d="m16 8-2.4 5.6L8 16l2.4-5.6L16 8Z" />
+    </>
+  )}
+  {name === 'users' && (
+    <>
+      <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" />
+      <circle cx="9" cy="7" r="3.5" />
+      <path d="M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a3.5 3.5 0 0 1 0 6.74" />
+    </>
+  )}
+  {name === 'camera' && (
+    <>
+      <path d="M4 8a2 2 0 0 1 2-2h2.5L10 4h4l1.5 2H18a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V8Z" />
+      <circle cx="12" cy="13" r="3.5" />
+    </>
+  )}
+  {name === 'calculator' && (
+    <>
+      <rect width="16" height="20" x="4" y="2" rx="2" />
+      <path d="M8 6h8M8 11h2M14 11h2M8 15h2M14 15h2M8 19h8" />
+    </>
+  )}
+  {name === 'megaphone' && (
+    <>
+      <path d="m3 11 15-5v12L3 13v-2Z" />
+      <path d="M11.6 16.8a3 3 0 1 1-5.8-1.6" />
+    </>
+  )}
+  {name === 'menu' && <path d="M4 6h16M4 12h16M4 18h16" />}
+  {name === 'x' && <path d="M18 6 6 18M6 6l12 12" />}
+  {name === 'alert' && (
+    <>
+      <circle cx="12" cy="12" r="9" />
+      <path d="M12 8v4M12 16h.01" />
+    </>
+  )}
+  {name === 'sun' && (
+    <>
+      <circle cx="12" cy="12" r="4" />
+      <path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M6.3 17.7l-1.4 1.4M19.1 4.9l-1.4 1.4" />
+    </>
+  )}
+  {name === 'droplet' && (
+    <path d="M12 3.5C12 3.5 6 10.2 6 14.5a6 6 0 0 0 12 0C18 10.2 12 3.5 12 3.5Z" />
+  )}
+  {name === 'shield' && (
+    <path d="M12 3 5 6v6c0 4.5 3 7.8 7 9 4-1.2 7-4.5 7-9V6l-7-3Z" />
+  )}
+  {name === 'flag' && (
+    <>
+      <path d="M5 21V4" />
+      <path d="M5 5h11l-2 4 2 4H5" />
+    </>
+  )}
+  {name === 'info' && (
+    <>
+      <circle cx="12" cy="12" r="9" />
+      <path d="M12 16v-4M12 8h.01" />
+    </>
+  )}
+  {name === 'mail' && (
+    <>
+      <rect width="18" height="14" x="3" y="5" rx="2" />
+      <path d="m4 7 8 6 8-6" />
+    </>
+  )}
+  {name === 'message' && (
+    <path d="M21 11.5a8.5 8.5 0 0 1-12.5 7.5L3 20l1.2-4.8A8.5 8.5 0 1 1 21 11.5Z" />
+  )}
+</svg>

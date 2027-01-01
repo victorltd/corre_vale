@@ -1,0 +1,91 @@
+[
+  {
+    "id": "orla-petrolina",
+    "nome": "Orla de Petrolina (Orla I, II e III)",
+    "cidade": "Petrolina",
+    "estado": "PE",
+    "extensao": "Até 6 km (ida e volta contínua)",
+    "piso": "Calçadão em bloquetes e asfalto na Av. Cardoso de Sá",
+    "melhoresHorarios": "05h00–07h00 e 17h30–20h30",
+    "iluminacao": "Boa em toda a extensão principal e Porta do Rio",
+    "destaque": "Cartão-postal do Vale e ponto principal de longões",
+    "descricao": "O trajeto mais clássico dos corredores petrolinenses. Liga a Orla I à Porta do Rio (Orla II) e segue até a Orla III com vista direta para o Rio São Francisco e brisa constante.",
+    "dicas": [
+      "Nos fins de tarde, a região da Porta do Rio tem ótimo movimento de corredores e assessorias.",
+      "Leve garrafinha ou dinheiro para água de coco nos quiosques ao longo do percurso.",
+      "Atenção ao fluxo de pedestres e bicicletas nos horários de pico (18h às 19h30)."
+    ],
+    "linkMaps": "https://www.google.com/maps/search/?api=1&query=Porta+do+Rio+Orla+Petrolina+PE"
+  },
+  {
+    "id": "parque-josepha-coelho",
+    "nome": "Parque Municipal Josepha Coelho",
+    "cidade": "Petrolina",
+    "estado": "PE",
+    "extensao": "Circuito interno (~1,2 km por volta)",
+    "piso": "Asfalto e pista de cooper plana",
+    "melhoresHorarios": "05h00–07h30 e 17h00–21h30",
+    "iluminacao": "Ótima (parque fechado com vigilância)",
+    "destaque": "Ideal para treinos de ritmo, tiros e iniciantes",
+    "descricao": "Localizado no bairro Maria Auxiliadora, é o reduto clássico para treinar longe do trânsito de carros, com área arborizada, banheiros e segurança da Guarda Municipal.",
+    "dicas": [
+      "Funciona normalmente das 05h às 22h.",
+      "Excelente opção quando você quer fazer treinos intervalados sem precisar parar em semáforos.",
+      "Possui boa sombra em trechos do circuito interno."
+    ],
+    "linkMaps": "https://www.google.com/maps/search/?api=1&query=Parque+Municipal+Josepha+Coelho+Petrolina+PE"
+  },
+  {
+    "id": "parque-do-povo-petrolina",
+    "nome": "Parque do Povo (Rafael Coelho)",
+    "cidade": "Petrolina",
+    "estado": "PE",
+    "extensao": "Pista dedicada e circuito amplo",
+    "piso": "Pista de atletismo / piso esportivo plano",
+    "melhoresHorarios": "05h30–07h30 e 17h30–20h30",
+    "iluminacao": "Ótima",
+    "destaque": "Estrutura nova com pista de atletismo",
+    "descricao": "Um dos espaços públicos mais modernos de Petrolina, reunindo pista de atletismo, academias ao ar livre e área ampla para educativos de corrida e treinos técnicos.",
+    "dicas": [
+      "Ótimo para treinos de tiro (200m, 400m, 800m) com controle preciso de pace.",
+      "Verifique horários de menor lotação caso vá fazer treinos de velocidade."
+    ],
+    "linkMaps": "https://www.google.com/maps/search/?api=1&query=Parque+do+Povo+Petrolina+PE"
+  },
+  {
+    "id": "orla-juazeiro",
+    "nome": "Orla de Juazeiro (Orla I e Orla II / Orla Nova)",
+    "cidade": "Juazeiro",
+    "estado": "BA",
+    "extensao": "3 km a 4 km (integrando Orla I e II)",
+    "piso": "Calçadão e asfalto plano",
+    "melhoresHorarios": "05h00–07h00 e 17h30–20h00",
+    "iluminacao": "Boa na orla superior; atenção nos trechos inferiores",
+    "destaque": "Palco da Meia Maratona Tiradentes e Circuito CAIXA",
+    "descricao": "O principal corredor esportivo de Juazeiro às margens do Velho Chico. Percurso amplo e plano, muito usado para rodagens matinais, treinos de 5K/10K e preparação para provas na Orla Nova.",
+    "dicas": [
+      "À noite, prefira o calçadão superior e áreas mais movimentadas da Orla II.",
+      "Logo ao amanhecer o visual do rio com a Ponte Presidente Dutra ao fundo é imperdível.",
+      "Excelente terreno plano para simular ritmo de prova."
+    ],
+    "linkMaps": "https://www.google.com/maps/search/?api=1&query=Orla+2+Juazeiro+BA"
+  },
+  {
+    "id": "travessia-ponte-presidente-dutra",
+    "nome": "Travessia Ponte Presidente Dutra (PE ↔ BA)",
+    "cidade": "Petrolina / Juazeiro",
+    "estado": "PE / BA",
+    "extensao": "Flexível (5 km a 15 km integrando as duas orlas)",
+    "piso": "Passarela de pedestres e calçadões das orlas",
+    "melhoresHorarios": "05h15–06h45 (domingos pela manhã)",
+    "iluminacao": "Boa na passarela, mas ideal para o amanhecer",
+    "destaque": "Longão interestadual ligando as duas cidades",
+    "descricao": "O famoso treino \"Ponte a Ponte\" ou \"Duas Orlas\": saia da Orla de Petrolina, atravesse a Ponte Presidente Dutra pela passarela de pedestres até a Orla de Juazeiro e retorne.",
+    "dicas": [
+      "A leve inclinação da ponte funciona como ótimo treino de força e subida.",
+      "Prefira fazer em grupo nos sábados ou domingos cedo, quando o trânsito é menor e a temperatura mais fresca.",
+      "Planeje pontos de hidratação nas duas margens do rio."
+    ],
+    "linkMaps": "https://www.google.com/maps/search/?api=1&query=Ponte+Presidente+Dutra+Petrolina+Juazeiro"
+  }
+]

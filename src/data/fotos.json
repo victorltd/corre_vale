@@ -1,0 +1,66 @@
+[
+  {
+    "id": "fotop",
+    "nome": "Fotop",
+    "categoria": "fotos",
+    "descricao": "Maior plataforma de fotos esportivas do Brasil. Muito usada nas principais provas de Petrolina e Juazeiro — permite buscar suas fotos por número de peito ou reconhecimento facial.",
+    "url": "https://fotop.com.br/",
+    "destaque": "Busca por selfie ou nº de peito"
+  },
+  {
+    "id": "foco-radical",
+    "nome": "Foco Radical",
+    "categoria": "fotos",
+    "descricao": "Cobertura fotográfica frequente em grandes provas do Nordeste, incluindo etapas de circuitos e meias maratonas do Vale do São Francisco.",
+    "url": "https://www.focoradical.com.br/",
+    "destaque": "Cobertura de provas regionais"
+  },
+  {
+    "id": "cronoschip",
+    "nome": "CronosChip",
+    "categoria": "inscricoes",
+    "descricao": "Uma das principais empresas de cronometragem eletrônica e inscrições em Petrolina e região (Pede.Run, Corrida do BEPI, Salvatore Race, Treino de Férias).",
+    "url": "https://cronoschip.com.br/",
+    "destaque": "Inscrições e resultados oficiais"
+  },
+  {
+    "id": "screva",
+    "nome": "Screva",
+    "categoria": "inscricoes",
+    "descricao": "Plataforma de inscrições esportivas muito utilizada em provas do Vale do São Francisco e sertão (como a 3ª Corrida Laulima e a Vapor do Vinho Run em Sobradinho).",
+    "url": "https://screva.com.br/",
+    "destaque": "Inscrições em Petrolina e Sobradinho"
+  },
+  {
+    "id": "cronosvale",
+    "nome": "CronosVale",
+    "categoria": "inscricoes",
+    "descricao": "Empresa regional de cronometragem esportiva parceira de diversas provas em Petrolina, Juazeiro, Sobradinho e cidades vizinhas — ótima para consultar resultados e tempos líquidos.",
+    "url": "https://www.cronosvale.com.br/",
+    "destaque": "Cronometragem e resultados do Vale"
+  },
+  {
+    "id": "santana-sport",
+    "nome": "Santana Sport",
+    "categoria": "inscricoes",
+    "descricao": "Plataforma de cronometragem e inscrições sediada em Juazeiro (BA), usada em provas como o Carrancas Night Run e o Corre na Fé.",
+    "url": "https://www.santanasport.com/",
+    "destaque": "Forte presença em Juazeiro"
+  },
+  {
+    "id": "central-das-inscricoes",
+    "nome": "Central das Inscrições",
+    "categoria": "inscricoes",
+    "descricao": "Portal onde abrem inscrições de provas tradicionais da região, como a 10ª Meia Maratona da Fruticultura Irrigada.",
+    "url": "https://www.centraldasinscricoes.com.br/",
+    "destaque": "Provas tradicionais do Vale"
+  },
+  {
+    "id": "ticket-sports",
+    "nome": "Ticket Sports",
+    "categoria": "inscricoes",
+    "descricao": "Plataforma nacional usada em grandes eventos que passam pelo Vale do São Francisco, como o Triathlon Mãe Malvada e etapas de circuitos nacionais.",
+    "url": "https://www.ticketsports.com.br/",
+    "destaque": "Triathlon e grandes circuitos"
+  }
+]

@@ -1,0 +1,284 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PageBanner from '../../components/PageBanner.astro';
+import Icon from '../../components/Icon.astro';
+import { formatShortDisplayDate, sortCorridas } from '../../utils/corridas';
+import { withBase } from '../../utils/url';
+
+const allCorridas = sortCorridas((await getCollection('corridas')).map((c) => c.data));
+const allCuponsGerais = (await getCollection('cupons'))
+  .map((c) => c.data)
+  .filter((c) => c.ativo);
+const allFotos = (await getCollection('fotos'))
+  .map((f) => f.data)
+  .filter((f) => Boolean(f.cupom));
+
+interface UnifiedCoupon {
+  id: string;
+  titulo: string;
+  subtitulo: string;
+  categoria: 'corrida' | 'fotos' | 'loja' | 'assessoria';
+  codigo: string;
+  desconto: string;
+  descricao: string;
+  validade?: string;
+  url: string;
+  urlLabel: string;
+  isExternal: boolean;
+  detailUrl?: string;
+}
+
+const cuponsDeCorridas: UnifiedCoupon[] = allCorridas
+  .filter((c) => Boolean(c.cupom) && c.status !== 'encerrada' && c.status !== 'esgotada')
+  .map((c) => ({
+    id: `corrida-${c.id}`,
+    titulo: c.nome,
+    subtitulo: `${formatShortDisplayDate(c)} · ${c.cidade}/${c.estado}`,
+    categoria: 'corrida',
+    codigo: c.cupom!.codigo,
+    desconto: c.cupom!.desconto,
+    descricao: c.cupom!.observacao || c.resumo,
+    url: c.linkInscricao || withBase(`/corridas/${c.id}/`),
+    urlLabel: c.linkInscricao ? 'Usar na inscrição' : 'Ver detalhes',
+    isExternal: Boolean(c.linkInscricao),
+    detailUrl: withBase(`/corridas/${c.id}/`),
+  }));
+
+const cuponsDeFotos: UnifiedCoupon[] = allFotos.map((f) => ({
+  id: `foto-${f.id}`,
+  titulo: f.nome,
+  subtitulo: 'Plataforma de fotos',
+  categoria: 'fotos',
+  codigo: f.cupom!.codigo,
+  desconto: f.cupom!.desconto,
+  descricao: f.descricao,
+  url: f.url,
+  urlLabel: `Usar no ${f.nome}`,
+  isExternal: true,
+}));
+
+const cuponsAvulsos: UnifiedCoupon[] = allCuponsGerais.map((c) => ({
+  id: `geral-${c.id}`,
+  titulo: c.titulo,
+  subtitulo: c.parceiro,
+  categoria: c.categoria,
+  codigo: c.codigo,
+  desconto: c.desconto,
+  descricao: c.descricao,
+  validade: c.validade,
+  url: c.url,
+  urlLabel: 'Acessar oferta',
+  isExternal: true,
+}));
+
+const cuponsAtivos: UnifiedCoupon[] = [
+  ...cuponsDeCorridas,
+  ...cuponsAvulsos,
+  ...cuponsDeFotos,
+];
+
+const CATEGORIA_LABELS: Record<UnifiedCoupon['categoria'], string> = {
+  corrida: 'Corrida',
+  fotos: 'Fotos',
+  loja: 'Loja e equipamento',
+  assessoria: 'Assessoria',
+};
+---
+
+<BaseLayout
+  title="Cupons de desconto"
+  description="Códigos de cupom ativos para inscrições em corridas de rua, fotos esportivas e parceiros em Petrolina (PE), Juazeiro (BA) e Sobradinho (BA)."
+  canonicalPath="/cupons/"
+>
+  <PageBanner
+    eyebrow="Descontos no Vale"
+    title="Cupons de desconto"
+    description="Códigos promocionais verificados para inscrições em corridas de Petrolina, Juazeiro e Sobradinho, além de descontos em fotos oficiais e parceiros locais."
+  />
+
+  <div class="mx-auto max-w-6xl px-4 py-10 sm:px-6">
+    {cuponsAtivos.length > 0 ? (
+      <>
+        <div class="mb-6 flex flex-wrap gap-1.5">
+          <button
+            type="button"
+            data-coupon-cat=""
+            class="coupon-pill ui-transition h-9 rounded-lg bg-ink px-3.5 text-xs font-medium text-surface"
+          >
+            Todos ({cuponsAtivos.length})
+          </button>
+          <button
+            type="button"
+            data-coupon-cat="corrida"
+            class="coupon-pill ui-transition h-9 rounded-lg bg-raised px-3.5 text-xs font-medium text-ink-secondary hover:bg-raised-hover hover:text-ink"
+          >
+            Corridas
+          </button>
+          <button
+            type="button"
+            data-coupon-cat="fotos"
+            class="coupon-pill ui-transition h-9 rounded-lg bg-raised px-3.5 text-xs font-medium text-ink-secondary hover:bg-raised-hover hover:text-ink"
+          >
+            Fotos
+          </button>
+          <button
+            type="button"
+            data-coupon-cat="loja"
+            class="coupon-pill ui-transition h-9 rounded-lg bg-raised px-3.5 text-xs font-medium text-ink-secondary hover:bg-raised-hover hover:text-ink"
+          >
+            Lojas e parceiros
+          </button>
+        </div>
+
+        <div class="grid gap-5 md:grid-cols-2">
+          {cuponsAtivos.map((cupom) => (
+            <article
+              class="coupon-card flex flex-col justify-between rounded-2xl border hairline bg-surface p-6 surface-shadow"
+              data-category={cupom.categoria}
+            >
+              <div>
+                <div class="flex flex-wrap items-center justify-between gap-2 text-xs">
+                  <span class="text-ink-muted">{CATEGORIA_LABELS[cupom.categoria]}</span>
+                  <span class="font-mono font-medium text-accent">{cupom.desconto}</span>
+                </div>
+
+                <h2 class="mt-2 text-lg font-medium text-ink">{cupom.titulo}</h2>
+                <p class="mt-0.5 font-mono text-xs text-ink-muted">{cupom.subtitulo}</p>
+                <p class="mt-2.5 text-sm leading-relaxed text-ink-secondary">{cupom.descricao}</p>
+
+                {cupom.validade && (
+                  <p class="mt-2 font-mono text-xs text-warn">
+                    Validade: {cupom.validade}
+                  </p>
+                )}
+
+                <div class="mt-4 flex items-center justify-between gap-3 rounded-xl border border-accent/25 bg-accent-soft/50 px-4 py-3">
+                  <div>
+                    <span class="block text-xs text-ink-muted">Código</span>
+                    <code class="font-mono text-lg font-medium tracking-wide text-ink">
+                      {cupom.codigo}
+                    </code>
+                  </div>
+                  <button
+                    type="button"
+                    data-copy-code={cupom.codigo}
+                    class="copy-code-btn ui-transition inline-flex h-9 shrink-0 items-center gap-1.5 rounded-lg bg-accent px-3.5 text-xs font-medium text-white hover:bg-accent-hover active:scale-[0.98]"
+                  >
+                    <Icon name="copy" class="h-3.5 w-3.5" />
+                    Copiar código
+                  </button>
+                </div>
+              </div>
+
+              <div class="mt-4 flex flex-wrap items-center justify-between gap-2 border-t hairline pt-4 text-xs font-medium">
+                {cupom.detailUrl ? (
+                  <a href={cupom.detailUrl} class="ui-transition text-ink-secondary hover:text-ink">
+                    Ver detalhes da prova
+                  </a>
+                ) : (
+                  <span class="text-ink-muted">Cupom verificado</span>
+                )}
+                <a
+                  href={cupom.url}
+                  target={cupom.isExternal ? '_blank' : undefined}
+                  rel={cupom.isExternal ? 'noopener noreferrer' : undefined}
+                  class="ui-transition inline-flex items-center gap-1 text-accent hover:text-accent-hover"
+                >
+                  {cupom.urlLabel}
+                  {cupom.isExternal && <Icon name="external-link" class="h-3.5 w-3.5" />}
+                </a>
+              </div>
+            </article>
+          ))}
+        </div>
+      </>
+    ) : (
+      <div class="rounded-2xl border hairline bg-surface px-6 py-12 text-center surface-shadow">
+        <span class="mx-auto inline-flex h-10 w-10 items-center justify-center rounded-xl bg-raised text-ink-secondary">
+          <Icon name="ticket" class="h-5 w-5" />
+        </span>
+        <h2 class="mt-4 text-xl font-medium text-ink">
+          Nenhum cupom ativo no momento
+        </h2>
+        <p class="mx-auto mt-2 max-w-xl text-sm leading-relaxed text-ink-secondary">
+          Assim que organizadores de provas, fotógrafos ou lojas parceiras liberarem códigos promocionais,
+          eles entram aqui com cópia em um clique e destaque nos cards do calendário.
+        </p>
+        <div class="mt-6 flex flex-wrap items-center justify-center gap-3">
+          <a
+            href={withBase('/')}
+            class="ui-transition inline-flex h-10 items-center rounded-lg bg-ink px-4 text-sm font-medium text-surface hover:bg-accent"
+          >
+            Ver calendário de corridas
+          </a>
+        </div>
+      </div>
+    )}
+
+    <!-- Bloco para Organizadores e Parceiros -->
+    <section class="mt-10 rounded-2xl border hairline bg-raised/60 p-6 sm:p-8">
+      <div class="flex flex-col justify-between gap-6 md:flex-row md:items-center">
+        <div class="max-w-2xl">
+          <p class="text-xs font-medium text-accent">Para organizadores e parceiros</p>
+          <h2 class="mt-1 text-xl font-medium text-ink">
+            Quer divulgar um cupom da sua corrida ou marca
+          </h2>
+          <p class="mt-2 text-sm leading-relaxed text-ink-secondary">
+            Liberar um código promocional (como 5% ou 10% OFF) dá destaque especial para o seu evento no
+            calendário do Corre Vale e espaço fixo nesta página para atletas de Petrolina, Juazeiro e Sobradinho.
+          </p>
+        </div>
+        <div class="shrink-0">
+          <a
+            href={withBase('/divulgar/?tipo=cupom')}
+            class="ui-transition inline-flex h-10 items-center gap-2 rounded-lg bg-accent px-5 text-sm font-medium text-white hover:bg-accent-hover active:scale-[0.98]"
+          >
+            Enviar cupom de desconto
+            <Icon name="arrow-right" class="h-4 w-4" />
+          </a>
+        </div>
+      </div>
+    </section>
+  </div>
+</BaseLayout>
+
+<script>
+  const pills = Array.from(document.querySelectorAll<HTMLButtonElement>('.coupon-pill'));
+  const cards = Array.from(document.querySelectorAll<HTMLElement>('.coupon-card'));
+
+  for (const pill of pills) {
+    pill.addEventListener('click', () => {
+      const cat = pill.dataset.couponCat || '';
+      for (const p of pills) {
+        const active = p === pill;
+        p.classList.toggle('bg-ink', active);
+        p.classList.toggle('text-surface', active);
+        p.classList.toggle('bg-raised', !active);
+        p.classList.toggle('text-ink-secondary', !active);
+      }
+      for (const card of cards) {
+        const show = !cat || card.dataset.category === cat;
+        card.classList.toggle('hidden', !show);
+      }
+    });
+  }
+
+  const copyBtns = Array.from(document.querySelectorAll<HTMLButtonElement>('.copy-code-btn'));
+  for (const btn of copyBtns) {
+    btn.addEventListener('click', async () => {
+      const code = btn.dataset.copyCode;
+      if (!code) return;
+      try {
+        await navigator.clipboard.writeText(code);
+        const original = btn.innerHTML;
+        btn.textContent = 'Copiado';
+        setTimeout(() => {
+          btn.innerHTML = original;
+        }, 2000);
+      } catch {
+        // Fallback silencioso
+      }
+    });
+  }
+</script>

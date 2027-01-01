@@ -1,0 +1,117 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PageBanner from '../../components/PageBanner.astro';
+import Icon from '../../components/Icon.astro';
+
+const locais = (await getCollection('ondeTreinar')).map((entry) => entry.data);
+---
+
+<BaseLayout
+  title="Onde treinar em Petrolina e Juazeiro"
+  description="Guia completo dos melhores locais para correr e treinar em Petrolina (PE) e Juazeiro (BA): Orlas, Parque Josepha Coelho, Parque do Povo e travessia da Ponte Presidente Dutra."
+  canonicalPath="/onde-treinar/"
+>
+  <PageBanner
+    eyebrow="Percursos de treino"
+    title="Onde treinar corrida no Vale"
+    description="Principais locais de Petrolina (PE) e Juazeiro (BA) com extensão, tipo de piso, iluminação, melhores horários e acesso no mapa."
+  />
+
+  <div class="mx-auto max-w-6xl px-4 py-8 sm:px-6">
+    <div class="mb-6 flex flex-wrap gap-1.5">
+      <button type="button" data-spot-city="" class="spot-pill ui-transition h-9 rounded-lg bg-ink px-3.5 text-xs font-medium text-surface">
+        Todos ({locais.length})
+      </button>
+      <button type="button" data-spot-city="Petrolina" class="spot-pill ui-transition h-9 rounded-lg bg-raised px-3.5 text-xs font-medium text-ink-secondary hover:bg-raised-hover hover:text-ink">
+        Petrolina · PE
+      </button>
+      <button type="button" data-spot-city="Juazeiro" class="spot-pill ui-transition h-9 rounded-lg bg-raised px-3.5 text-xs font-medium text-ink-secondary hover:bg-raised-hover hover:text-ink">
+        Juazeiro · BA
+      </button>
+    </div>
+
+    <div class="grid gap-5 md:grid-cols-2">
+      {locais.map((local) => (
+        <article
+          class="spot-card flex flex-col justify-between rounded-2xl border hairline bg-surface p-6 surface-shadow"
+          data-city={local.cidade}
+        >
+          <div>
+            <div class="flex flex-wrap items-center justify-between gap-2 text-xs">
+              <span class="font-mono text-ink-muted">{local.cidade} · {local.estado}</span>
+              <span class="font-medium text-accent">{local.destaque}</span>
+            </div>
+
+            <h2 class="mt-2 text-lg font-medium text-ink">{local.nome}</h2>
+            <p class="mt-2 text-sm leading-relaxed text-ink-secondary">{local.descricao}</p>
+
+            <dl class="mt-4 grid grid-cols-2 gap-3 rounded-xl border hairline bg-canvas p-3.5 text-xs">
+              <div>
+                <dt class="text-ink-muted">Extensão</dt>
+                <dd class="mt-0.5 font-medium text-ink">{local.extensao}</dd>
+              </div>
+              <div>
+                <dt class="text-ink-muted">Melhores horários</dt>
+                <dd class="mt-0.5 font-mono font-medium tabular text-ink">{local.melhoresHorarios}</dd>
+              </div>
+              <div>
+                <dt class="text-ink-muted">Tipo de piso</dt>
+                <dd class="mt-0.5 font-medium text-ink">{local.piso}</dd>
+              </div>
+              <div>
+                <dt class="text-ink-muted">Iluminação</dt>
+                <dd class="mt-0.5 font-medium text-ink">{local.iluminacao}</dd>
+              </div>
+            </dl>
+
+            <ul class="mt-4 space-y-1.5 text-sm text-ink-secondary">
+              {local.dicas.map((dica) => (
+                <li class="flex items-start gap-2">
+                  <span class="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-accent"></span>
+                  <span>{dica}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          <div class="mt-5 border-t hairline pt-4">
+            <a
+              href={local.linkMaps}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="ui-transition inline-flex items-center gap-1.5 text-sm font-medium text-ink hover:text-accent"
+            >
+              <Icon name="map-pin" class="h-4 w-4 text-ink-muted" />
+              Abrir no Google Maps
+              <Icon name="external-link" class="h-3.5 w-3.5 text-ink-muted" />
+            </a>
+          </div>
+        </article>
+      ))}
+    </div>
+  </div>
+</BaseLayout>
+
+<script>
+  const pills = Array.from(document.querySelectorAll<HTMLButtonElement>('.spot-pill'));
+  const cards = Array.from(document.querySelectorAll<HTMLElement>('.spot-card'));
+
+  for (const pill of pills) {
+    pill.addEventListener('click', () => {
+      const city = pill.dataset.spotCity || '';
+      for (const p of pills) {
+        const active = p === pill;
+        p.classList.toggle('bg-ink', active);
+        p.classList.toggle('text-surface', active);
+        p.classList.toggle('bg-raised', !active);
+        p.classList.toggle('text-ink-secondary', !active);
+      }
+      for (const card of cards) {
+        const cardCity = card.dataset.city || '';
+        const show = !city || cardCity.includes(city);
+        card.classList.toggle('hidden', !show);
+      }
+    });
+  }
+</script>

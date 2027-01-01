@@ -1,0 +1,103 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PageBanner from '../../components/PageBanner.astro';
+import Icon from '../../components/Icon.astro';
+
+const itens = (await getCollection('fotos')).map((entry) => entry.data);
+const plataformasFotos = itens.filter((i) => i.categoria === 'fotos');
+const plataformasInscricoes = itens.filter((i) => i.categoria === 'inscricoes');
+---
+
+<BaseLayout
+  title="Fotos de corridas e plataformas de inscrição"
+  description="Onde encontrar suas fotos das corridas em Petrolina, Juazeiro e Sobradinho e os portais oficiais de inscrição e cronometragem da região."
+  canonicalPath="/fotos/"
+>
+  <PageBanner
+    eyebrow="Links úteis"
+    title="Fotos, cronometragem e inscrições"
+    description="Portais usados pelos organizadores de Petrolina (PE), Juazeiro (BA) e Sobradinho (BA) para fotos pós-prova, resultados oficiais e abertura de lotes."
+  />
+
+  <div class="mx-auto max-w-6xl space-y-12 px-4 py-10 sm:px-6">
+    <!-- Plataformas de Fotos -->
+    <section>
+      <h2 class="text-xl font-medium text-ink">Onde achar suas fotos de prova</h2>
+      <p class="mt-1 text-sm text-ink-secondary">
+        Mantenha o número de peito visível na frente da camiseta para facilitar a busca automática.
+      </p>
+
+      <div class="mt-5 grid gap-5 md:grid-cols-2">
+        {plataformasFotos.map((item) => (
+          <article class="flex flex-col justify-between rounded-2xl border hairline bg-surface p-6 surface-shadow">
+            <div>
+              <div class="flex items-baseline justify-between gap-2">
+                <h3 class="text-lg font-medium text-ink">{item.nome}</h3>
+                {item.destaque && (
+                  <span class="text-xs text-ink-muted">{item.destaque}</span>
+                )}
+              </div>
+              <p class="mt-2 text-sm leading-relaxed text-ink-secondary">{item.descricao}</p>
+            </div>
+
+            <div class="mt-5 flex items-center justify-between gap-3 border-t hairline pt-4">
+              {item.cupom ? (
+                <span class="font-mono text-xs font-medium text-accent">
+                  Cupom {item.cupom.codigo} ({item.cupom.desconto})
+                </span>
+              ) : (
+                <span class="text-xs text-ink-muted">Portal oficial</span>
+              )}
+              <a
+                href={item.url}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="ui-transition inline-flex h-9 items-center gap-1.5 rounded-lg border hairline bg-canvas px-3.5 text-xs font-medium text-ink hover:bg-raised"
+              >
+                Acessar {item.nome}
+                <Icon name="external-link" class="h-3.5 w-3.5 text-ink-muted" />
+              </a>
+            </div>
+          </article>
+        ))}
+      </div>
+    </section>
+
+    <!-- Plataformas de Inscrições e Cronometragem -->
+    <section class="border-t hairline pt-10">
+      <h2 class="text-xl font-medium text-ink">Portais de inscrição e resultados do Vale</h2>
+      <p class="mt-1 text-sm text-ink-secondary">
+        A maioria das corridas de Petrolina, Juazeiro e Sobradinho centraliza inscrições e tempos líquidos nestas plataformas.
+      </p>
+
+      <div class="mt-5 grid gap-5 md:grid-cols-2">
+        {plataformasInscricoes.map((item) => (
+          <article class="flex flex-col justify-between rounded-2xl border hairline bg-surface p-6 surface-shadow">
+            <div>
+              <div class="flex items-baseline justify-between gap-2">
+                <h3 class="text-lg font-medium text-ink">{item.nome}</h3>
+                {item.destaque && (
+                  <span class="text-xs text-ink-muted">{item.destaque}</span>
+                )}
+              </div>
+              <p class="mt-2 text-sm leading-relaxed text-ink-secondary">{item.descricao}</p>
+            </div>
+
+            <div class="mt-5 flex justify-end border-t hairline pt-4">
+              <a
+                href={item.url}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="ui-transition inline-flex h-9 items-center gap-1.5 rounded-lg bg-ink px-3.5 text-xs font-medium text-surface hover:bg-accent"
+              >
+                Abrir {item.nome}
+                <Icon name="external-link" class="h-3.5 w-3.5" />
+              </a>
+            </div>
+          </article>
+        ))}
+      </div>
+    </section>
+  </div>
+</BaseLayout>

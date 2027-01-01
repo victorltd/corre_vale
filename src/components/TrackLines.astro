@@ -1,0 +1,21 @@
+---
+interface Props {
+  class?: string;
+}
+
+const { class: className = 'pointer-events-none absolute inset-y-0 right-0 h-full w-3/5 opacity-20' } = Astro.props;
+---
+
+<svg
+  class={className}
+  viewBox="0 0 600 320"
+  fill="none"
+  preserveAspectRatio="none"
+  aria-hidden="true"
+>
+  <path d="M40 320 C 170 220, 270 95, 600 28" stroke="#E05212" stroke-width="2.2" />
+  <path d="M84 320 C 214 220, 314 95, 600 66" stroke="#FFFFFF" stroke-width="1.4" />
+  <path d="M128 320 C 258 220, 358 95, 600 104" stroke="#FFFFFF" stroke-width="1.4" />
+  <path d="M172 320 C 302 220, 402 95, 600 142" stroke="#FFFFFF" stroke-width="1.4" />
+  <path d="M216 320 C 346 220, 446 95, 600 180" stroke="#38BDF8" stroke-width="2" />
+</svg>

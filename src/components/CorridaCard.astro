@@ -1,0 +1,197 @@
+---
+import Icon from './Icon.astro';
+import type { CorridaData } from '../utils/corridas';
+import {
+  getDayNumber,
+  getShortMonth,
+  getShortWeekday,
+  getMonthKey,
+  formatLocationClean,
+  STATUS_META,
+  MODALIDADE_META,
+} from '../utils/corridas';
+import { withBase } from '../utils/url';
+
+interface Props {
+  corrida: CorridaData;
+}
+
+const { corrida } = Astro.props;
+const statusMeta = STATUS_META[corrida.status];
+const modalidadeMeta = MODALIDADE_META[corrida.modalidade];
+const detailHref = withBase(`/corridas/${corrida.id}/`);
+const cleanLocation = formatLocationClean(corrida);
+
+const searchBlob = [
+  corrida.nome,
+  corrida.cidade,
+  corrida.bairro,
+  corrida.localLargada,
+  corrida.organizador,
+  corrida.plataforma || '',
+  corrida.distancias.join(' '),
+]
+  .join(' ')
+  .toLowerCase();
+---
+
+<article
+  class:list={[
+    'corrida-card group ui-transition rounded-xl border hairline border-l-[3px] bg-surface p-4 surface-shadow hover:border-[rgb(11_45_72/0.24)] sm:p-5',
+    corrida.status === 'inscricoes-abertas'
+      ? 'border-l-accent'
+      : corrida.status === 'em-breve'
+        ? 'border-l-warn'
+        : 'border-l-river/40',
+  ]}
+  data-id={corrida.id}
+  data-title={corrida.nome}
+  data-date={corrida.data || ''}
+  data-time={corrida.horario || '06:00'}
+  data-month={getMonthKey(corrida)}
+  data-city={corrida.cidade}
+  data-location={cleanLocation}
+  data-resumo={corrida.resumo}
+  data-link-inscricao={corrida.linkInscricao || ''}
+  data-detail-url={detailHref}
+  data-distances={corrida.distancias.join('|')}
+  data-modality={corrida.modalidade}
+  data-status={corrida.status}
+  data-has-coupon={corrida.cupom ? '1' : '0'}
+  data-search={searchBlob}
+>
+  <div class="flex flex-col gap-4 sm:flex-row sm:items-center">
+    <!-- Bloco de Data Sol & Rio -->
+    <a
+      href={detailHref}
+      class:list={[
+        'flex shrink-0 items-center justify-center gap-2.5 rounded-xl px-3.5 py-2.5 font-mono tabular sm:h-[72px] sm:w-[88px] sm:flex-col sm:gap-1',
+        corrida.data
+          ? 'bg-river text-white'
+          : 'border border-warn/30 bg-warn-soft text-warn',
+      ]}
+    >
+      {corrida.data ? (
+        <>
+          <span class="text-2xl leading-none font-semibold">
+            {getDayNumber(corrida.data)}
+          </span>
+          <span class="whitespace-nowrap text-[11px] font-medium text-accent-light">
+            {getShortMonth(corrida.data)} · {getShortWeekday(corrida.data)}
+          </span>
+        </>
+      ) : (
+        <>
+          <span class="text-base leading-none font-semibold">
+            {getShortMonth(corrida.mes)}
+          </span>
+          <span class="whitespace-nowrap font-sans text-[11px] font-semibold">
+            Previsão
+          </span>
+        </>
+      )}
+    </a>
+
+    <!-- Informações Principais -->
+    <div class="min-w-0 flex-1">
+      <div class="flex flex-wrap items-center gap-x-2.5 gap-y-1 text-xs">
+        <span class:list={['inline-flex items-center gap-1.5 font-semibold', statusMeta.textClass]}>
+          <span class:list={['h-1.5 w-1.5 rounded-full', statusMeta.dotClass]} />
+          {statusMeta.label}
+        </span>
+
+        <span class="text-ink-muted">·</span>
+        <span class="font-medium text-ink-secondary">{modalidadeMeta.label}</span>
+
+        <span class="text-ink-muted">·</span>
+        <span class="font-semibold text-river">{corrida.cidade} · {corrida.estado}</span>
+
+        {corrida.cupom && (
+          <>
+            <span class="text-ink-muted">·</span>
+            <span class="inline-flex items-center gap-1 font-semibold text-accent">
+              <Icon name="ticket" class="h-3.5 w-3.5" />
+              Cupom {corrida.cupom.desconto}
+            </span>
+          </>
+        )}
+      </div>
+
+      <h3 class="mt-1.5 text-base leading-snug font-bold text-river sm:text-lg">
+        <a href={detailHref} class="ui-transition hover:text-accent focus-visible:rounded">
+          {corrida.nome}
+        </a>
+      </h3>
+
+      <div class="mt-1.5 flex flex-wrap items-center gap-x-4 gap-y-1 text-sm text-ink-secondary">
+        {corrida.horario && (
+          <span class="inline-flex items-center gap-1.5 font-mono text-xs font-medium tabular text-river">
+            <Icon name="clock" class="h-3.5 w-3.5 text-accent" />
+            {corrida.horario}
+          </span>
+        )}
+        <span class="inline-flex min-w-0 items-center gap-1.5 text-xs text-ink-secondary sm:text-sm">
+          <Icon name="map-pin" class="h-3.5 w-3.5 text-ink-muted" />
+          <span class="truncate">{cleanLocation}</span>
+        </span>
+      </div>
+
+      <!-- Distâncias em mono tabular -->
+      <div class="mt-2.5 flex flex-wrap items-center gap-x-2 gap-y-1 font-mono text-xs tabular">
+        <span class="rounded-md bg-raised px-2 py-0.5 font-semibold text-river">
+          {corrida.distancias.join(' · ')}
+        </span>
+        {corrida.plataforma && (
+          <span class="font-sans text-xs text-ink-muted">via {corrida.plataforma}</span>
+        )}
+      </div>
+    </div>
+
+    <!-- Ações -->
+    <div class="flex shrink-0 items-center gap-2 border-t hairline pt-3 sm:border-t-0 sm:pt-0">
+      <button
+        type="button"
+        class="fav-toggle-btn ui-transition inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border hairline bg-surface text-ink-muted hover:bg-raised hover:text-river active:scale-[0.97]"
+        data-fav-id={corrida.id}
+        aria-pressed="false"
+        aria-label={`Salvar ${corrida.nome} no Meu Calendário`}
+        title="Salvar no Meu Calendário"
+      >
+        <span class="fav-icon-outline"><Icon name="star" class="h-4 w-4" /></span>
+        <span class="fav-icon-filled hidden text-accent"><Icon name="star-filled" class="h-4 w-4" /></span>
+      </button>
+
+      <a
+        href={detailHref}
+        class="ui-transition inline-flex h-9 flex-1 items-center justify-center rounded-lg border hairline bg-surface px-3.5 text-xs font-semibold text-river hover:bg-raised active:scale-[0.98] sm:flex-none"
+      >
+        Detalhes
+      </a>
+
+      {corrida.linkInscricao ? (
+        <a
+          href={corrida.linkInscricao}
+          target="_blank"
+          rel="noopener noreferrer"
+          class:list={[
+            'ui-transition inline-flex h-9 flex-1 items-center justify-center gap-1.5 rounded-lg px-3.5 text-xs font-semibold active:scale-[0.98] sm:flex-none',
+            corrida.status === 'inscricoes-abertas'
+              ? 'bg-accent text-white hover:bg-accent-hover'
+              : 'bg-river text-white hover:bg-river-hover',
+          ]}
+        >
+          <span>
+            {corrida.status === 'inscricoes-abertas'
+              ? 'Inscrever-se'
+              : 'Página oficial'}
+          </span>
+          <Icon name="external-link" class="h-3.5 w-3.5 opacity-85" />
+        </a>
+      ) : (
+        <span class="inline-flex h-9 items-center px-2 text-xs font-medium text-warn">
+          Aguardando abertura
+        </span>
+      )}
+    </div>
+  </div>
+</article>

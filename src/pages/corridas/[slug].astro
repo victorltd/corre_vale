@@ -1,0 +1,456 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Icon from '../../components/Icon.astro';
+import TrackLines from '../../components/TrackLines.astro';
+import {
+  formatDisplayDate,
+  formatShortDisplayDate,
+  formatLocationClean,
+  getMonthLabel,
+  sortCorridas,
+  STATUS_META,
+  MODALIDADE_META,
+  buildGoogleCalendarUrl,
+  buildWhatsAppShareUrl,
+} from '../../utils/corridas';
+import { withBase, absoluteUrl } from '../../utils/url';
+
+export async function getStaticPaths() {
+  const corridas = await getCollection('corridas');
+  return corridas.map((entry) => ({
+    params: { slug: entry.data.id },
+    props: { corrida: entry.data },
+  }));
+}
+
+const { corrida } = Astro.props;
+const allCorridas = sortCorridas((await getCollection('corridas')).map((c) => c.data));
+
+const currentSortKey = corrida.data || `${corrida.mes}-99`;
+const relatedCorridas = allCorridas
+  .filter((c) => {
+    const key = c.data || `${c.mes}-99`;
+    return c.id !== corrida.id && key >= currentSortKey;
+  })
+  .slice(0, 3);
+
+const canonicalPath = `/corridas/${corrida.id}/`;
+const pageUrl = absoluteUrl(canonicalPath, Astro.site);
+const icsUrl = corrida.data ? withBase(`/ics/${corrida.id}.ics`) : null;
+const googleCalUrl = buildGoogleCalendarUrl(corrida, pageUrl);
+const whatsappUrl = buildWhatsAppShareUrl(corrida, pageUrl);
+const statusMeta = STATUS_META[corrida.status];
+const modalidadeMeta = MODALIDADE_META[corrida.modalidade];
+const cleanLocation = formatLocationClean(corrida);
+
+const jsonLd = corrida.data
+  ? {
+      '@context': 'https://schema.org',
+      '@type': 'SportsEvent',
+      name: corrida.nome,
+      startDate: `${corrida.data}T${corrida.horario || '06:00'}:00-03:00`,
+      eventAttendanceMode: 'https://schema.org/OfflineEventAttendanceMode',
+      eventStatus: 'https://schema.org/EventScheduled',
+      location: {
+        '@type': 'Place',
+        name: cleanLocation,
+        address: {
+          '@type': 'PostalAddress',
+          addressLocality: corrida.cidade,
+          addressRegion: corrida.estado,
+          addressCountry: 'BR',
+        },
+      },
+      description: corrida.resumo,
+      organizer: {
+        '@type': 'Organization',
+        name: corrida.organizador,
+        ...(corrida.linkInscricao ? { url: corrida.linkInscricao } : {}),
+      },
+      url: pageUrl,
+    }
+  : undefined;
+---
+
+<BaseLayout
+  title={`${corrida.nome} (${formatShortDisplayDate(corrida)})`}
+  description={`${corrida.nome} em ${corrida.cidade}/${corrida.estado} — ${formatDisplayDate(corrida)}. Percursos: ${corrida.distancias.join(', ')}.`}
+  canonicalPath={canonicalPath}
+  jsonLd={jsonLd}
+>
+  <!-- Faixa editorial da prova com linhas de pista -->
+  <section class="relative overflow-hidden bg-river text-white">
+    <TrackLines class="pointer-events-none absolute inset-y-0 right-0 h-full w-2/3 opacity-20 md:w-1/2" />
+    <div class="relative mx-auto max-w-5xl px-4 py-9 sm:px-6 sm:py-11">
+      <nav class="mb-5 flex items-center gap-2 text-xs text-white/65" aria-label="Breadcrumb">
+        <a href={withBase('/')} class="ui-transition inline-flex items-center gap-1.5 font-medium text-white/85 hover:text-white">
+          <Icon name="arrow-left" class="h-3.5 w-3.5" />
+          Calendário
+        </a>
+        <span>/</span>
+        <span class="truncate text-white/95">{corrida.nome}</span>
+      </nav>
+
+      <div class="flex flex-wrap items-center gap-x-3 gap-y-1 text-xs">
+        <span class="inline-flex items-center gap-1.5 font-semibold text-white">
+          <span class:list={['h-2 w-2 rounded-full', statusMeta.dotClass]} />
+          {statusMeta.label}
+        </span>
+        <span class="text-white/40">·</span>
+        <span class="text-white/85">{modalidadeMeta.label}</span>
+        <span class="text-white/40">·</span>
+        <span class="font-mono text-accent-light">{corrida.cidade} · {corrida.estado}</span>
+      </div>
+
+      <h1 class="mt-3 text-3xl leading-[1.08] font-bold tracking-[-0.025em] text-white sm:text-4xl">
+        {corrida.nome}
+      </h1>
+
+      <p class="mt-3 max-w-2xl text-base leading-relaxed text-white/80">
+        {corrida.resumo}
+      </p>
+
+      <div class="mt-5 flex flex-wrap items-center gap-2">
+        {corrida.distancias.map((dist) => (
+          <span class="rounded-md border border-white/20 bg-white/10 px-2.5 py-1 font-mono text-xs font-semibold tabular text-white">
+            {dist}
+          </span>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <div class="mx-auto max-w-5xl px-4 py-8 sm:px-6 sm:py-10">
+
+    {!corrida.dataConfirmada && (
+      <div class="mt-6 flex items-start gap-3 rounded-xl border border-warn/25 bg-warn-soft/70 p-4 text-sm text-ink">
+        <span class="mt-0.5 text-warn"><Icon name="info" class="h-4 w-4" /></span>
+        <p class="leading-relaxed">
+          <strong class="font-medium">Previsão ({getMonthLabel(corrida.mes)}):</strong> esta prova ainda
+          não tem dia oficial nem página de inscrição publicada nos portais de cronometragem. Assim que a
+          organização confirmar a data e abrir o lote, o link direto entra aqui.
+        </p>
+      </div>
+    )}
+
+    <!-- Grid principal -->
+    <div class="mt-8 grid gap-8 lg:grid-cols-12">
+      <!-- Coluna Esquerda: Ficha Técnica -->
+      <div class="space-y-6 lg:col-span-7">
+        <section class="rounded-2xl border hairline bg-surface p-6 surface-shadow">
+          <h2 class="text-base font-medium text-ink">
+            Informações da prova
+          </h2>
+
+          <dl class="mt-5 grid gap-5 sm:grid-cols-2">
+            <div>
+              <dt class="text-xs text-ink-muted">Data</dt>
+              <dd class="mt-1 text-sm font-medium text-ink">{formatDisplayDate(corrida)}</dd>
+            </div>
+
+            <div>
+              <dt class="text-xs text-ink-muted">Horário de largada</dt>
+              <dd class="mt-1 font-mono text-sm font-medium tabular text-ink">
+                {corrida.horario ? `${corrida.horario} (local)` : 'A confirmar'}
+              </dd>
+            </div>
+
+            <div class="sm:col-span-2">
+              <dt class="text-xs text-ink-muted">Local de largada</dt>
+              <dd class="mt-1 flex flex-wrap items-center justify-between gap-2 text-sm font-medium text-ink">
+                <span>{cleanLocation}</span>
+                {corrida.linkMaps && (
+                  <a
+                    href={corrida.linkMaps}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="ui-transition inline-flex h-8 items-center gap-1.5 rounded-lg border hairline bg-canvas px-3 text-xs font-medium text-ink hover:bg-raised"
+                  >
+                    <Icon name="map-pin" class="h-3.5 w-3.5 text-ink-muted" />
+                    Abrir no Maps
+                    <Icon name="external-link" class="h-3 w-3 text-ink-muted" />
+                  </a>
+                )}
+              </dd>
+            </div>
+
+            <div>
+              <dt class="text-xs text-ink-muted">Organização</dt>
+              <dd class="mt-1 text-sm font-medium text-ink">{corrida.organizador}</dd>
+            </div>
+
+            <div>
+              <dt class="text-xs text-ink-muted">Plataforma de inscrição</dt>
+              <dd class="mt-1 text-sm font-medium text-ink">
+                {corrida.plataforma || 'A divulgar'}
+              </dd>
+            </div>
+          </dl>
+        </section>
+
+        {corrida.cupom && (
+          <section class="rounded-2xl border border-accent/30 bg-accent-soft/50 p-6">
+            <div class="flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
+              <div>
+                <span class="inline-flex items-center gap-1.5 text-xs font-medium text-accent">
+                  <Icon name="ticket" class="h-3.5 w-3.5" />
+                  Cupom de desconto ativo
+                </span>
+                <p class="mt-1 font-mono text-2xl font-medium tracking-wide text-ink">
+                  {corrida.cupom.codigo}
+                </p>
+                <p class="mt-1 text-sm text-ink-secondary">
+                  {corrida.cupom.desconto}
+                  {corrida.cupom.observacao ? ` · ${corrida.cupom.observacao}` : ''}
+                </p>
+              </div>
+              <button
+                type="button"
+                id="copy-coupon-btn"
+                data-coupon={corrida.cupom.codigo}
+                class="ui-transition inline-flex h-10 shrink-0 items-center justify-center gap-1.5 rounded-lg bg-accent px-4 text-sm font-medium text-white hover:bg-accent-hover active:scale-[0.98]"
+              >
+                <Icon name="copy" class="h-4 w-4" />
+                Copiar cupom
+              </button>
+            </div>
+          </section>
+        )}
+
+        {corrida.retiradaKit && (
+          <section class="rounded-2xl border hairline bg-surface p-6 surface-shadow">
+            <h2 class="text-base font-medium text-ink">Retirada de kit</h2>
+            <p class="mt-2 text-sm leading-relaxed text-ink-secondary">
+              {corrida.retiradaKit}
+            </p>
+          </section>
+        )}
+
+        {corrida.observacoes && (
+          <section class="rounded-2xl border hairline bg-surface p-6 surface-shadow">
+            <h2 class="text-base font-medium text-ink">Observações</h2>
+            <p class="mt-2 text-sm leading-relaxed text-ink-secondary">
+              {corrida.observacoes}
+            </p>
+          </section>
+        )}
+      </div>
+
+      <!-- Coluna Direita: Barra de Ações Unificada -->
+      <aside class="lg:col-span-5">
+        <div class="sticky top-24 space-y-5 rounded-2xl border hairline bg-surface p-6 surface-shadow">
+          {corrida.linkInscricao ? (
+            <div>
+              <h2 class="text-base font-medium text-ink">
+                {corrida.status === 'inscricoes-abertas'
+                  ? 'Inscrição oficial'
+                  : 'Página oficial da prova'}
+              </h2>
+              <p class="mt-1 text-xs text-ink-muted">
+                Link verificado em {corrida.plataforma}
+              </p>
+
+              <a
+                href={corrida.linkInscricao}
+                target="_blank"
+                rel="noopener noreferrer"
+                class:list={[
+                  'ui-transition mt-4 flex h-11 w-full items-center justify-center gap-2 rounded-lg px-4 text-sm font-medium active:scale-[0.98]',
+                  corrida.status === 'inscricoes-abertas'
+                    ? 'bg-accent text-white hover:bg-accent-hover'
+                    : 'bg-ink text-surface hover:bg-accent',
+                ]}
+              >
+                {corrida.status === 'inscricoes-abertas'
+                  ? 'Ir para inscrição oficial'
+                  : 'Abrir página na plataforma'}
+                <Icon name="external-link" class="h-4 w-4" />
+              </a>
+            </div>
+          ) : (
+            <div class="rounded-xl border hairline bg-canvas p-4">
+              <h2 class="text-sm font-medium text-ink">
+                Inscrições ainda não abertas
+              </h2>
+              <p class="mt-1 text-xs leading-relaxed text-ink-secondary">
+                Ainda não há link oficial publicado para esta prova. Salve no seu calendário de favoritas para acompanhar.
+              </p>
+            </div>
+          )}
+
+          <div class="border-t hairline pt-4">
+            <button
+              id="detail-fav-btn"
+              type="button"
+              data-fav-id={corrida.id}
+              aria-pressed="false"
+              class="ui-transition flex h-10 w-full items-center justify-center gap-2 rounded-lg border hairline bg-canvas px-4 text-sm font-medium text-ink hover:bg-raised active:scale-[0.98]"
+            >
+              <span id="detail-fav-icon-outline"><Icon name="star" class="h-4 w-4 text-ink-muted" /></span>
+              <span id="detail-fav-icon-filled" class="hidden text-accent"><Icon name="star-filled" class="h-4 w-4" /></span>
+              <span id="detail-fav-text">Salvar no Meu Calendário</span>
+            </button>
+          </div>
+
+          {googleCalUrl && icsUrl && (
+            <div class="border-t hairline pt-4">
+              <p class="text-xs text-ink-muted">Adicionar à agenda</p>
+              <div class="mt-2.5 grid grid-cols-2 gap-2">
+                <a
+                  href={googleCalUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="ui-transition flex h-9 items-center justify-center gap-1.5 rounded-lg border hairline bg-canvas px-3 text-xs font-medium text-ink hover:bg-raised"
+                >
+                  <Icon name="calendar" class="h-3.5 w-3.5 text-ink-muted" />
+                  Google Calendar
+                </a>
+                <a
+                  href={icsUrl}
+                  download={`${corrida.id}.ics`}
+                  class="ui-transition flex h-9 items-center justify-center gap-1.5 rounded-lg border hairline bg-canvas px-3 text-xs font-medium text-ink hover:bg-raised"
+                >
+                  <Icon name="download" class="h-3.5 w-3.5 text-ink-muted" />
+                  Arquivo .ics
+                </a>
+              </div>
+            </div>
+          )}
+
+          <div class="border-t hairline pt-4">
+            <p class="text-xs text-ink-muted">Compartilhar</p>
+            <div class="mt-2.5 grid grid-cols-2 gap-2">
+              <a
+                href={whatsappUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="ui-transition flex h-9 items-center justify-center gap-1.5 rounded-lg border hairline bg-canvas px-3 text-xs font-medium text-ink hover:bg-raised"
+              >
+                <Icon name="message" class="h-3.5 w-3.5 text-ink-muted" />
+                WhatsApp
+              </a>
+              <button
+                id="copy-link-btn"
+                type="button"
+                class="ui-transition flex h-9 items-center justify-center gap-1.5 rounded-lg border hairline bg-canvas px-3 text-xs font-medium text-ink hover:bg-raised"
+              >
+                <Icon name="copy" class="h-3.5 w-3.5 text-ink-muted" />
+                <span id="copy-link-label">Copiar link</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </aside>
+    </div>
+
+    <!-- Próximas provas -->
+    {relatedCorridas.length > 0 && (
+      <section class="mt-14 border-t hairline pt-10">
+        <h2 class="text-lg font-medium text-ink">
+          Próximas provas no calendário
+        </h2>
+        <div class="mt-4 grid gap-4 sm:grid-cols-3">
+          {relatedCorridas.map((item) => (
+            <a
+              href={withBase(`/corridas/${item.id}/`)}
+              class="ui-transition rounded-xl border hairline bg-surface p-4 hover:border-[rgb(31_27_22/0.22)]"
+            >
+              <span class="font-mono text-xs tabular text-ink-muted">
+                {formatShortDisplayDate(item)} · {item.cidade}
+              </span>
+              <h3 class="mt-1.5 text-sm font-medium text-ink">
+                {item.nome}
+              </h3>
+              <p class="mt-2 font-mono text-xs tabular text-ink-secondary">
+                {item.distancias.join(' · ')}
+              </p>
+            </a>
+          ))}
+        </div>
+      </section>
+    )}
+  </div>
+</BaseLayout>
+
+<script>
+  const detailFavBtn = document.getElementById('detail-fav-btn') as HTMLButtonElement | null;
+  const detailFavOutline = document.getElementById('detail-fav-icon-outline');
+  const detailFavFilled = document.getElementById('detail-fav-icon-filled');
+  const detailFavText = document.getElementById('detail-fav-text');
+  const FAV_STORAGE_KEY = 'corre-vale-favoritos';
+
+  if (detailFavBtn) {
+    const raceId = detailFavBtn.dataset.favId || '';
+    const loadFavs = (): Set<string> => {
+      try {
+        const raw = localStorage.getItem(FAV_STORAGE_KEY);
+        const parsed = raw ? JSON.parse(raw) : [];
+        return Array.isArray(parsed) ? new Set(parsed) : new Set();
+      } catch {
+        return new Set();
+      }
+    };
+    const renderFavState = (isFav: boolean) => {
+      detailFavBtn.setAttribute('aria-pressed', String(isFav));
+      detailFavBtn.classList.toggle('bg-accent-soft', isFav);
+      detailFavBtn.classList.toggle('bg-canvas', !isFav);
+      detailFavOutline?.classList.toggle('hidden', isFav);
+      detailFavFilled?.classList.toggle('hidden', !isFav);
+      if (detailFavText) {
+        detailFavText.textContent = isFav
+          ? 'Salva no Meu Calendário'
+          : 'Salvar no Meu Calendário';
+      }
+    };
+
+    renderFavState(loadFavs().has(raceId));
+
+    detailFavBtn.addEventListener('click', () => {
+      const current = loadFavs();
+      if (current.has(raceId)) {
+        current.delete(raceId);
+      } else {
+        current.add(raceId);
+      }
+      try {
+        localStorage.setItem(FAV_STORAGE_KEY, JSON.stringify(Array.from(current)));
+      } catch {
+        // Ignora erro de storage
+      }
+      renderFavState(current.has(raceId));
+    });
+  }
+
+  const copyLinkBtn = document.getElementById('copy-link-btn');
+  const copyLinkLabel = document.getElementById('copy-link-label');
+  copyLinkBtn?.addEventListener('click', async () => {
+    try {
+      await navigator.clipboard.writeText(window.location.href);
+      if (copyLinkLabel) {
+        copyLinkLabel.textContent = 'Link copiado';
+        setTimeout(() => {
+          copyLinkLabel.textContent = 'Copiar link';
+        }, 2000);
+      }
+    } catch {
+      // Fallback silencioso
+    }
+  });
+
+  const copyCouponBtn = document.getElementById('copy-coupon-btn');
+  copyCouponBtn?.addEventListener('click', async () => {
+    const code = copyCouponBtn.getAttribute('data-coupon');
+    if (!code) return;
+    try {
+      await navigator.clipboard.writeText(code);
+      const original = copyCouponBtn.textContent;
+      copyCouponBtn.textContent = 'Cupom copiado';
+      setTimeout(() => {
+        copyCouponBtn.textContent = original;
+      }, 2000);
+    } catch {
+      // Fallback silencioso
+    }
+  });
+</script>

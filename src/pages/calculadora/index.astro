@@ -1,0 +1,389 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PageBanner from '../../components/PageBanner.astro';
+import Icon from '../../components/Icon.astro';
+import { withBase } from '../../utils/url';
+
+const presetDistances = [
+  { label: '5K', km: 5 },
+  { label: '7K', km: 7 },
+  { label: '10K', km: 10 },
+  { label: '12K', km: 12 },
+  { label: '14K', km: 14 },
+  { label: '15K', km: 15 },
+  { label: '21,1K', km: 21.0975 },
+  { label: '42,2K', km: 42.195 },
+];
+---
+
+<BaseLayout
+  title="Calculadora de pace e parciais"
+  description="Calcule ritmo por quilômetro, velocidade média, parciais e tempo estimado para provas de 5K, 7K, 10K, 12K, 14K, 15K, 21K e 42K no Vale do São Francisco."
+  canonicalPath="/calculadora/"
+>
+  <PageBanner
+    eyebrow="Ferramenta de treino e prova"
+    title="Calculadora de pace e parciais"
+    description="Planeje seu ritmo com atalhos para as distâncias das provas da região: 5K, 7K, 10K, 12K, 14K, 15K e meia maratona."
+  />
+
+  <div class="mx-auto max-w-6xl px-4 py-8 sm:px-6">
+    <div class="grid items-start gap-8 lg:grid-cols-12">
+      <!-- Painel Principal -->
+      <div class="space-y-6 lg:col-span-7">
+        <div class="rounded-2xl border hairline bg-surface p-6 surface-shadow sm:p-7">
+          <!-- Abas de Modo -->
+          <div class="grid grid-cols-2 gap-1.5 rounded-xl bg-raised p-1">
+            <button
+              type="button"
+              id="mode-pace-btn"
+              class="ui-transition h-9 rounded-lg bg-surface text-sm font-medium text-ink surface-shadow"
+            >
+              Descobrir meu pace
+            </button>
+            <button
+              type="button"
+              id="mode-time-btn"
+              class="ui-transition h-9 rounded-lg text-sm font-medium text-ink-secondary hover:text-ink"
+            >
+              Descobrir tempo final
+            </button>
+          </div>
+
+          <!-- Distância -->
+          <div class="mt-6">
+            <label for="calc-distance" class="block text-xs font-medium text-ink-secondary">
+              Distância da prova (km)
+            </label>
+            <div class="mt-2 flex flex-wrap gap-1.5">
+              {presetDistances.map((d) => (
+                <button
+                  type="button"
+                  data-preset-km={d.km}
+                  class:list={[
+                    'preset-km-btn ui-transition h-8 rounded-md px-2.5 font-mono text-xs font-medium tabular',
+                    d.km === 10
+                      ? 'bg-ink text-surface'
+                      : 'bg-raised text-ink-secondary hover:bg-raised-hover hover:text-ink',
+                  ]}
+                >
+                  {d.label}
+                </button>
+              ))}
+            </div>
+            <input
+              id="calc-distance"
+              type="number"
+              min="0.5"
+              max="200"
+              step="0.1"
+              value="10"
+              class="mt-3 h-10 w-36 rounded-lg border hairline bg-canvas/70 px-3 font-mono text-base font-medium tabular text-ink focus:border-accent focus:bg-surface focus:outline-none"
+            />
+          </div>
+
+          <!-- Modo 1: Tempo Alvo -->
+          <div id="inputs-time-target" class="mt-6">
+            <span class="block text-xs font-medium text-ink-secondary">
+              Tempo alvo (horas, minutos e segundos)
+            </span>
+            <div class="mt-2 grid max-w-sm grid-cols-3 gap-3">
+              <div>
+                <label for="input-hours" class="text-xs text-ink-muted">Horas</label>
+                <input
+                  id="input-hours"
+                  type="number"
+                  min="0"
+                  max="24"
+                  value="0"
+                  class="mt-1 h-10 w-full rounded-lg border hairline bg-canvas/70 px-3 text-center font-mono text-base font-medium tabular text-ink focus:border-accent focus:bg-surface focus:outline-none"
+                />
+              </div>
+              <div>
+                <label for="input-minutes" class="text-xs text-ink-muted">Minutos</label>
+                <input
+                  id="input-minutes"
+                  type="number"
+                  min="0"
+                  max="59"
+                  value="55"
+                  class="mt-1 h-10 w-full rounded-lg border hairline bg-canvas/70 px-3 text-center font-mono text-base font-medium tabular text-ink focus:border-accent focus:bg-surface focus:outline-none"
+                />
+              </div>
+              <div>
+                <label for="input-seconds" class="text-xs text-ink-muted">Segundos</label>
+                <input
+                  id="input-seconds"
+                  type="number"
+                  min="0"
+                  max="59"
+                  value="0"
+                  class="mt-1 h-10 w-full rounded-lg border hairline bg-canvas/70 px-3 text-center font-mono text-base font-medium tabular text-ink focus:border-accent focus:bg-surface focus:outline-none"
+                />
+              </div>
+            </div>
+          </div>
+
+          <!-- Modo 2: Pace Alvo -->
+          <div id="inputs-pace-target" class="mt-6 hidden">
+            <span class="block text-xs font-medium text-ink-secondary">
+              Ritmo desejado (min e seg por km)
+            </span>
+            <div class="mt-2 grid max-w-xs grid-cols-2 gap-3">
+              <div>
+                <label for="input-pace-min" class="text-xs text-ink-muted">Min / km</label>
+                <input
+                  id="input-pace-min"
+                  type="number"
+                  min="2"
+                  max="20"
+                  value="5"
+                  class="mt-1 h-10 w-full rounded-lg border hairline bg-canvas/70 px-3 text-center font-mono text-base font-medium tabular text-ink focus:border-accent focus:bg-surface focus:outline-none"
+                />
+              </div>
+              <div>
+                <label for="input-pace-sec" class="text-xs text-ink-muted">Seg / km</label>
+                <input
+                  id="input-pace-sec"
+                  type="number"
+                  min="0"
+                  max="59"
+                  value="30"
+                  class="mt-1 h-10 w-full rounded-lg border hairline bg-canvas/70 px-3 text-center font-mono text-base font-medium tabular text-ink focus:border-accent focus:bg-surface focus:outline-none"
+                />
+              </div>
+            </div>
+          </div>
+
+          <!-- Painel de Resultado (azul-rio profundo + acento sol) -->
+          <div class="mt-7 grid gap-4 rounded-xl bg-river p-5 text-white sm:grid-cols-3">
+            <div>
+              <span class="text-xs text-white/70">Pace médio</span>
+              <p id="res-pace" class="mt-1 font-mono text-2xl font-semibold tabular text-accent-light">
+                5:30 /km
+              </p>
+            </div>
+            <div>
+              <span class="text-xs text-white/70">Tempo total</span>
+              <p id="res-time" class="mt-1 font-mono text-2xl font-semibold tabular text-white">
+                00:55:00
+              </p>
+            </div>
+            <div>
+              <span class="text-xs text-white/70">Velocidade</span>
+              <p id="res-speed" class="mt-1 font-mono text-2xl font-semibold tabular text-white">
+                10,9 km/h
+              </p>
+            </div>
+          </div>
+
+          <!-- Dica do Calor -->
+          <div class="mt-5 flex items-start gap-3 rounded-xl border hairline bg-canvas p-4 text-xs leading-relaxed text-ink-secondary">
+            <span class="mt-0.5 text-accent"><Icon name="sun" class="h-4 w-4" /></span>
+            <p>
+              <strong class="font-medium text-ink">Clima do Vale:</strong> em provas com largada após as
+              06h30 ou temperatura acima de 28 °C, segure entre 5 e 15 seg/km nos primeiros quilômetros
+              para sustentar o ritmo no final.
+            </p>
+          </div>
+        </div>
+
+        <!-- Projeções em outras distâncias -->
+        <div class="rounded-2xl border hairline bg-surface p-6 surface-shadow">
+          <div class="flex items-baseline justify-between gap-2">
+            <h2 class="text-base font-medium text-ink">
+              Projeção nesse mesmo ritmo
+            </h2>
+            <a href={withBase('/')} class="ui-transition inline-flex items-center gap-1 text-xs font-medium text-accent hover:text-accent-hover">
+              Ver provas
+              <Icon name="arrow-right" class="h-3.5 w-3.5" />
+            </a>
+          </div>
+          <div id="projections-grid" class="mt-4 grid grid-cols-2 gap-3 sm:grid-cols-3">
+          </div>
+        </div>
+      </div>
+
+      <!-- Coluna Direita: Tabela Completa de Parciais (sem scrollbar interna) -->
+      <div class="lg:col-span-5">
+        <div class="rounded-2xl border hairline bg-surface p-6 surface-shadow">
+          <h2 class="text-base font-medium text-ink">
+            Parciais da prova
+          </h2>
+          <p class="mt-1 text-xs text-ink-muted">
+            Tempo acumulado em cada marco mantendo ritmo constante.
+          </p>
+          <div class="mt-4 overflow-hidden rounded-xl border hairline">
+            <table class="w-full text-left text-sm">
+              <thead class="border-b hairline bg-raised/60 text-xs font-medium text-ink-muted">
+                <tr>
+                  <th class="px-4 py-2.5">Marco</th>
+                  <th class="px-4 py-2.5 text-right">Tempo acumulado</th>
+                </tr>
+              </thead>
+              <tbody id="splits-tbody" class="divide-y divide-[rgb(31_27_22/0.07)] text-ink">
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</BaseLayout>
+
+<script>
+  const modePaceBtn = document.getElementById('mode-pace-btn') as HTMLButtonElement | null;
+  const modeTimeBtn = document.getElementById('mode-time-btn') as HTMLButtonElement | null;
+  const inputsTimeTarget = document.getElementById('inputs-time-target');
+  const inputsPaceTarget = document.getElementById('inputs-pace-target');
+  const distanceInput = document.getElementById('calc-distance') as HTMLInputElement | null;
+  const hoursInput = document.getElementById('input-hours') as HTMLInputElement | null;
+  const minutesInput = document.getElementById('input-minutes') as HTMLInputElement | null;
+  const secondsInput = document.getElementById('input-seconds') as HTMLInputElement | null;
+  const paceMinInput = document.getElementById('input-pace-min') as HTMLInputElement | null;
+  const paceSecInput = document.getElementById('input-pace-sec') as HTMLInputElement | null;
+  const presetBtns = Array.from(document.querySelectorAll<HTMLButtonElement>('.preset-km-btn'));
+
+  const resPace = document.getElementById('res-pace');
+  const resTime = document.getElementById('res-time');
+  const resSpeed = document.getElementById('res-speed');
+  const splitsTbody = document.getElementById('splits-tbody');
+  const projectionsGrid = document.getElementById('projections-grid');
+
+  let mode: 'pace' | 'time' = 'pace';
+
+  function formatHms(totalSec: number): string {
+    const safe = Math.max(0, Math.round(totalSec));
+    const h = Math.floor(safe / 3600);
+    const m = Math.floor((safe % 3600) / 60);
+    const s = safe % 60;
+    const pad = (n: number) => String(n).padStart(2, '0');
+    return `${pad(h)}:${pad(m)}:${pad(s)}`;
+  }
+
+  function formatPace(secPerKm: number): string {
+    const safe = Math.max(1, Math.round(secPerKm));
+    const m = Math.floor(safe / 60);
+    const s = safe % 60;
+    return `${m}:${String(s).padStart(2, '0')} /km`;
+  }
+
+  function setMode(newMode: 'pace' | 'time') {
+    mode = newMode;
+    const isPace = mode === 'pace';
+    inputsTimeTarget?.classList.toggle('hidden', !isPace);
+    inputsPaceTarget?.classList.toggle('hidden', isPace);
+
+    modePaceBtn?.classList.toggle('bg-surface', isPace);
+    modePaceBtn?.classList.toggle('text-ink', isPace);
+    modePaceBtn?.classList.toggle('surface-shadow', isPace);
+    modePaceBtn?.classList.toggle('text-ink-secondary', !isPace);
+
+    modeTimeBtn?.classList.toggle('bg-surface', !isPace);
+    modeTimeBtn?.classList.toggle('text-ink', !isPace);
+    modeTimeBtn?.classList.toggle('surface-shadow', !isPace);
+    modeTimeBtn?.classList.toggle('text-ink-secondary', isPace);
+
+    calculate();
+  }
+
+  function updatePresetButtons(currentKm: number) {
+    for (const btn of presetBtns) {
+      const val = Number(btn.dataset.presetKm);
+      const active = Math.abs(val - currentKm) < 0.05;
+      btn.classList.toggle('bg-ink', active);
+      btn.classList.toggle('text-surface', active);
+      btn.classList.toggle('bg-raised', !active);
+      btn.classList.toggle('text-ink-secondary', !active);
+    }
+  }
+
+  function calculate() {
+    const km = Math.max(0.5, Number(distanceInput?.value || 10));
+    updatePresetButtons(km);
+
+    let totalSeconds = 0;
+    let secPerKm = 0;
+
+    if (mode === 'pace') {
+      const h = Math.max(0, Number(hoursInput?.value || 0));
+      const m = Math.max(0, Number(minutesInput?.value || 0));
+      const s = Math.max(0, Number(secondsInput?.value || 0));
+      totalSeconds = Math.max(10, h * 3600 + m * 60 + s);
+      secPerKm = totalSeconds / km;
+    } else {
+      const pm = Math.max(1, Number(paceMinInput?.value || 5));
+      const ps = Math.max(0, Math.min(59, Number(paceSecInput?.value || 0)));
+      secPerKm = Math.max(60, pm * 60 + ps);
+      totalSeconds = secPerKm * km;
+    }
+
+    const speedKmh = 3600 / secPerKm;
+
+    if (resPace) resPace.textContent = formatPace(secPerKm);
+    if (resTime) resTime.textContent = formatHms(totalSeconds);
+    if (resSpeed) resSpeed.textContent = `${speedKmh.toFixed(1).replace('.', ',')} km/h`;
+
+    if (splitsTbody) {
+      const step = km > 22 ? 5 : km > 15 ? 2 : 1;
+      const marks: number[] = [];
+      for (let d = step; d < km; d += step) {
+        marks.push(d);
+      }
+      if (marks.length === 0 || Math.abs(marks[marks.length - 1] - km) > 0.05) {
+        marks.push(km);
+      }
+
+      splitsTbody.innerHTML = marks
+        .map((d, idx) => {
+          const isFinish = idx === marks.length - 1;
+          const label = isFinish
+            ? `Chegada (${Number.isInteger(d) ? d : d.toFixed(1).replace('.', ',')} km)`
+            : `Km ${d}`;
+          return `<tr class="${isFinish ? 'bg-accent-soft/60 font-medium text-ink' : ''}">
+            <td class="px-4 py-2.5">${label}</td>
+            <td class="px-4 py-2.5 text-right font-mono tabular">${formatHms(d * secPerKm)}</td>
+          </tr>`;
+        })
+        .join('');
+    }
+
+    if (projectionsGrid) {
+      const refDistances = [
+        { label: '5K', km: 5 },
+        { label: '7K', km: 7 },
+        { label: '10K', km: 10 },
+        { label: '14K', km: 14 },
+        { label: '15K', km: 15 },
+        { label: '21,1K', km: 21.0975 },
+      ];
+      projectionsGrid.innerHTML = refDistances
+        .map(
+          (ref) => `<div class="rounded-lg border hairline bg-canvas px-3.5 py-3">
+            <span class="block font-mono text-xs text-ink-muted">${ref.label}</span>
+            <span class="mt-0.5 block font-mono text-base font-medium tabular text-ink">${formatHms(ref.km * secPerKm)}</span>
+          </div>`
+        )
+        .join('');
+    }
+  }
+
+  modePaceBtn?.addEventListener('click', () => setMode('pace'));
+  modeTimeBtn?.addEventListener('click', () => setMode('time'));
+
+  for (const btn of presetBtns) {
+    btn.addEventListener('click', () => {
+      if (distanceInput) {
+        const val = Number(btn.dataset.presetKm);
+        distanceInput.value = Number.isInteger(val) ? String(val) : val.toFixed(1);
+        calculate();
+      }
+    });
+  }
+
+  for (const input of [distanceInput, hoursInput, minutesInput, secondsInput, paceMinInput, paceSecInput]) {
+    input?.addEventListener('input', calculate);
+  }
+
+  calculate();
+</script>

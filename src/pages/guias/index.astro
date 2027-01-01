@@ -1,0 +1,118 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PageBanner from '../../components/PageBanner.astro';
+import Icon from '../../components/Icon.astro';
+import type { IconName } from '../../utils/icons';
+import { withBase } from '../../utils/url';
+
+const dicasVale: { icon: IconName; titulo: string; texto: string }[] = [
+  {
+    icon: 'sun',
+    titulo: 'Horários para fugir do sol',
+    texto:
+      'Em Petrolina, Juazeiro e Sobradinho o sol esquenta rápido após as 07h30. Programe rodagens e longões entre 05h00 e 07h00 ou no fim da tarde a partir das 17h30.',
+  },
+  {
+    icon: 'droplet',
+    titulo: 'Hidratação e eletrólitos',
+    texto:
+      'O clima semiárido aumenta a perda de suor mesmo com a brisa do rio. Em treinos acima de 45 minutos, leve água ou planeje pontos de reposição no percurso.',
+  },
+  {
+    icon: 'shield',
+    titulo: 'Proteção nas duas orlas',
+    texto:
+      'Os calçadões oferecem vista aberta para o São Francisco e poucos trechos de sombra contínua. Protetor resistente ao suor, viseira e óculos leves ajudam muito.',
+  },
+  {
+    icon: 'compass',
+    titulo: 'Travessia entre PE e BA',
+    texto:
+      'Em dias de grandes provas como a Meia Maratona Tiradentes ou o Triathlon Mãe Malvada, saia com folga para atravessar a Ponte Presidente Dutra com calma.',
+  },
+];
+---
+
+<BaseLayout
+  title="Guias do corredor"
+  description="Dicas práticas para correr no clima do Vale do São Francisco, melhores locais de treino, assessorias esportivas e links de fotos em Petrolina e Juazeiro."
+  canonicalPath="/guias/"
+>
+  <PageBanner
+    eyebrow="Guia local"
+    title="Guias para correr no Vale"
+    description="Percursos de treino nas duas margens do São Francisco, assessorias e grupos abertos, plataformas oficiais de inscrição e onde encontrar suas fotos de prova."
+  />
+
+  <div class="mx-auto max-w-6xl px-4 py-10 sm:px-6">
+    <div class="grid gap-5 md:grid-cols-3">
+      <a
+        href={withBase('/onde-treinar/')}
+        class="ui-transition group rounded-2xl border hairline bg-surface p-6 surface-shadow hover:border-[rgb(31_27_22/0.22)]"
+      >
+        <span class="text-ink-muted group-hover:text-accent ui-transition">
+          <Icon name="compass" class="h-5 w-5" />
+        </span>
+        <h2 class="mt-4 text-lg font-medium text-ink">Onde treinar</h2>
+        <p class="mt-1.5 text-sm leading-relaxed text-ink-secondary">
+          Extensão, piso, iluminação, melhores horários e mapas das orlas e parques de Petrolina e Juazeiro.
+        </p>
+        <span class="mt-4 inline-flex items-center gap-1 text-xs font-medium text-accent">
+          Explorar locais
+          <Icon name="arrow-right" class="h-3.5 w-3.5" />
+        </span>
+      </a>
+
+      <a
+        href={withBase('/assessorias/')}
+        class="ui-transition group rounded-2xl border hairline bg-surface p-6 surface-shadow hover:border-[rgb(31_27_22/0.22)]"
+      >
+        <span class="text-ink-muted group-hover:text-accent ui-transition">
+          <Icon name="users" class="h-5 w-5" />
+        </span>
+        <h2 class="mt-4 text-lg font-medium text-ink">Assessorias e grupos</h2>
+        <p class="mt-1.5 text-sm leading-relaxed text-ink-secondary">
+          Equipes técnicas com planilha individual e grupos abertos para treinar em comunidade no Vale.
+        </p>
+        <span class="mt-4 inline-flex items-center gap-1 text-xs font-medium text-accent">
+          Ver diretório
+          <Icon name="arrow-right" class="h-3.5 w-3.5" />
+        </span>
+      </a>
+
+      <a
+        href={withBase('/fotos/')}
+        class="ui-transition group rounded-2xl border hairline bg-surface p-6 surface-shadow hover:border-[rgb(31_27_22/0.22)]"
+      >
+        <span class="text-ink-muted group-hover:text-accent ui-transition">
+          <Icon name="camera" class="h-5 w-5" />
+        </span>
+        <h2 class="mt-4 text-lg font-medium text-ink">Fotos e inscrições</h2>
+        <p class="mt-1.5 text-sm leading-relaxed text-ink-secondary">
+          Onde achar suas fotos de prova (Fotop, Foco Radical) e os portais de inscrição da região.
+        </p>
+        <span class="mt-4 inline-flex items-center gap-1 text-xs font-medium text-accent">
+          Abrir plataformas
+          <Icon name="arrow-right" class="h-3.5 w-3.5" />
+        </span>
+      </a>
+    </div>
+
+    <section class="mt-14 border-t hairline pt-10">
+      <h2 class="text-xl font-medium text-ink">
+        Cuidados essenciais no clima do Vale do São Francisco
+      </h2>
+      <div class="mt-5 grid gap-4 sm:grid-cols-2">
+        {dicasVale.map((dica) => (
+          <div class="rounded-2xl border hairline bg-surface p-6 surface-shadow">
+            <div class="flex items-center gap-2.5 text-ink">
+              <span class="text-accent"><Icon name={dica.icon} class="h-4 w-4" /></span>
+              <h3 class="text-base font-medium">{dica.titulo}</h3>
+            </div>
+            <p class="mt-2.5 text-sm leading-relaxed text-ink-secondary">{dica.texto}</p>
+          </div>
+        ))}
+      </div>
+    </section>
+  </div>
+</BaseLayout>

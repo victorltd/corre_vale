@@ -1,0 +1,353 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PageBanner from '../../components/PageBanner.astro';
+import Icon from '../../components/Icon.astro';
+import { sortCorridas, STATUS_META } from '../../utils/corridas';
+import { withBase } from '../../utils/url';
+
+const corridas = sortCorridas((await getCollection('corridas')).map((c) => c.data));
+
+const serializedCorridas = corridas.map((c) => ({
+  id: c.id,
+  nome: c.nome,
+  mes: c.mes,
+  data: c.data || null,
+  horario: c.horario || null,
+  cidade: c.cidade,
+  estado: c.estado,
+  status: c.status,
+  statusLabel: STATUS_META[c.status].label,
+  modalidade: c.modalidade,
+  distancias: c.distancias,
+  dataConfirmada: c.dataConfirmada,
+  href: withBase(`/corridas/${c.id}/`),
+}));
+
+const mesesLabels = [
+  'Janeiro',
+  'Fevereiro',
+  'Março',
+  'Abril',
+  'Maio',
+  'Junho',
+  'Julho',
+  'Agosto',
+  'Setembro',
+  'Outubro',
+  'Novembro',
+  'Dezembro',
+];
+
+const mesesCurtos = ['Jan', 'Fev', 'Mar', 'Abr', 'Mai', 'Jun', 'Jul', 'Ago', 'Set', 'Out', 'Nov', 'Dez'];
+
+const monthCounts = mesesCurtos.map((_, idx) => {
+  const key = `2027-${String(idx + 1).padStart(2, '0')}`;
+  return corridas.filter((c) => c.mes === key).length;
+});
+---
+
+<BaseLayout
+  title="Grade mensal de datas 2027"
+  description="Visualize o calendário mensal de 2027 das corridas de Petrolina, Juazeiro e Sobradinho. Encontre domingos livres e evite choque de datas entre provas."
+  canonicalPath="/datas/"
+>
+  <PageBanner
+    eyebrow="Planejamento 2027"
+    title="Grade mensal de datas"
+    description="Consulte domingos livres e datas já ocupadas em Petrolina, Juazeiro e Sobradinho para planejar seu ciclo de provas ou marcar um novo evento sem conflito."
+  >
+    <a
+      slot="action"
+      href={withBase('/divulgar/?tipo=corrida')}
+      class="ui-transition inline-flex h-10 shrink-0 items-center justify-center rounded-lg bg-accent px-4 text-sm font-semibold text-white hover:bg-accent-hover active:scale-[0.98]"
+    >
+      Divulgar nova corrida
+    </a>
+  </PageBanner>
+
+  <div class="mx-auto max-w-6xl px-4 py-8 sm:px-6">
+    <!-- Barra de Meses -->
+    <div class="flex flex-wrap gap-1.5 rounded-xl border hairline bg-surface p-2 surface-shadow">
+      {mesesCurtos.map((label, idx) => (
+        <button
+          type="button"
+          data-month-idx={idx}
+          class="month-tab ui-transition flex h-8 items-center gap-1.5 rounded-lg px-3 text-xs font-medium"
+        >
+          <span>{label}</span>
+          {monthCounts[idx] > 0 && (
+            <span class="month-tab-count font-mono text-[11px] tabular opacity-75">
+              {monthCounts[idx]}
+            </span>
+          )}
+        </button>
+      ))}
+    </div>
+
+    <!-- Cabeçalho do Mês + Legenda -->
+    <div class="mt-6 flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
+      <div class="flex items-center gap-2.5">
+        <button
+          id="prev-month-btn"
+          type="button"
+          class="ui-transition inline-flex h-9 w-9 items-center justify-center rounded-lg border hairline bg-surface text-ink hover:bg-raised"
+          aria-label="Mês anterior"
+        >
+          <Icon name="chevron-left" class="h-4 w-4" />
+        </button>
+        <h2 id="grid-month-title" class="min-w-44 text-center text-xl font-medium text-ink">
+          Janeiro 2027
+        </h2>
+        <button
+          id="next-month-btn"
+          type="button"
+          class="ui-transition inline-flex h-9 w-9 items-center justify-center rounded-lg border hairline bg-surface text-ink hover:bg-raised"
+          aria-label="Próximo mês"
+        >
+          <Icon name="chevron-right" class="h-4 w-4" />
+        </button>
+      </div>
+
+      <div class="flex flex-wrap items-center gap-4 text-xs text-ink-secondary">
+        <span class="inline-flex items-center gap-1.5">
+          <span class="h-2.5 w-2.5 rounded-full bg-ok"></span>
+          Domingo livre
+        </span>
+        <span class="inline-flex items-center gap-1.5">
+          <span class="h-2.5 w-2.5 rounded-full bg-ink"></span>
+          Prova confirmada
+        </span>
+        <span class="inline-flex items-center gap-1.5">
+          <span class="h-2.5 w-2.5 rounded-full bg-danger"></span>
+          2 ou mais provas no mesmo dia
+        </span>
+      </div>
+    </div>
+
+    <!-- Grade do Calendário (com quebra em 2 linhas para nomes legíveis) -->
+    <div class="mt-4 overflow-x-auto rounded-2xl border hairline bg-surface surface-shadow">
+      <div class="min-w-[760px]">
+        <div class="grid grid-cols-7 border-b hairline bg-raised/60 text-center text-xs font-medium text-ink-muted">
+          <div class="py-2.5 text-accent">Domingo</div>
+          <div class="py-2.5">Segunda</div>
+          <div class="py-2.5">Terça</div>
+          <div class="py-2.5">Quarta</div>
+          <div class="py-2.5">Quinta</div>
+          <div class="py-2.5">Sexta</div>
+          <div class="py-2.5 text-ink">Sábado</div>
+        </div>
+        <div id="calendar-grid-body" class="grid grid-cols-7 divide-x divide-y divide-[rgb(31_27_22/0.07)]">
+        </div>
+      </div>
+    </div>
+
+    <!-- Painéis Inferiores -->
+    <div class="mt-8 grid gap-6 lg:grid-cols-12">
+      <section class="rounded-2xl border hairline bg-surface p-6 surface-shadow lg:col-span-5">
+        <p class="text-xs text-ok font-medium">Para organizadores</p>
+        <h3 class="mt-1 text-base font-medium text-ink">
+          Domingos sem prova confirmada neste mês
+        </h3>
+        <div id="free-sundays-list" class="mt-4 flex flex-wrap gap-2">
+        </div>
+        <p class="mt-4 text-xs leading-relaxed text-ink-muted">
+          Considere também as previsões ao lado, que ainda podem confirmar data neste mês.
+        </p>
+        <a
+          href={withBase('/divulgar/?tipo=corrida')}
+          class="ui-transition mt-4 inline-flex items-center gap-1 text-xs font-medium text-accent hover:text-accent-hover"
+        >
+          Marcar ou enviar prova para uma dessas datas
+          <Icon name="arrow-right" class="h-3.5 w-3.5" />
+        </a>
+      </section>
+
+      <section class="rounded-2xl border hairline bg-surface p-6 surface-shadow lg:col-span-7">
+        <div class="flex items-baseline justify-between gap-2">
+          <div>
+            <p class="text-xs font-medium text-warn">Previsões do mês</p>
+            <h3 class="mt-1 text-base font-medium text-ink">
+              Provas previstas sem dia oficial confirmado
+            </h3>
+          </div>
+          <span id="forecasts-count" class="font-mono text-xs tabular text-ink-muted">
+            0
+          </span>
+        </div>
+        <div id="month-forecasts-list" class="mt-4 space-y-2">
+        </div>
+      </section>
+    </div>
+  </div>
+</BaseLayout>
+
+<script define:vars={{ serializedCorridas, mesesLabels }}>
+  const YEAR = 2027;
+  let currentMonthIdx = 0;
+
+  const now = new Date();
+  if (now.getFullYear() === YEAR) {
+    currentMonthIdx = now.getMonth();
+  }
+
+  const tabs = Array.from(document.querySelectorAll('.month-tab'));
+  const titleEl = document.getElementById('grid-month-title');
+  const gridBody = document.getElementById('calendar-grid-body');
+  const freeSundaysEl = document.getElementById('free-sundays-list');
+  const forecastsListEl = document.getElementById('month-forecasts-list');
+  const forecastsCountEl = document.getElementById('forecasts-count');
+  const prevBtn = document.getElementById('prev-month-btn');
+  const nextBtn = document.getElementById('next-month-btn');
+
+  function renderMonth() {
+    const monthNum = currentMonthIdx + 1;
+    const monthKey = `${YEAR}-${String(monthNum).padStart(2, '0')}`;
+
+    if (titleEl) {
+      titleEl.textContent = `${mesesLabels[currentMonthIdx]} ${YEAR}`;
+    }
+
+    for (const tab of tabs) {
+      const idx = Number(tab.dataset.monthIdx);
+      const active = idx === currentMonthIdx;
+      tab.classList.toggle('bg-ink', active);
+      tab.classList.toggle('text-surface', active);
+      tab.classList.toggle('text-ink-secondary', !active);
+      tab.classList.toggle('hover:bg-raised', !active);
+    }
+
+    const confirmedInMonth = serializedCorridas.filter((c) => c.data && c.mes === monthKey);
+    const forecastsInMonth = serializedCorridas.filter((c) => !c.data && c.mes === monthKey);
+
+    const byDay = new Map();
+    for (const c of confirmedInMonth) {
+      const day = Number(c.data.split('-')[2]);
+      const arr = byDay.get(day) || [];
+      arr.push(c);
+      byDay.set(day, arr);
+    }
+
+    const firstWeekday = new Date(YEAR, currentMonthIdx, 1).getDay();
+    const daysInMonth = new Date(YEAR, currentMonthIdx + 1, 0).getDate();
+    const totalCells = Math.ceil((firstWeekday + daysInMonth) / 7) * 7;
+
+    const freeSundays = [];
+    const cellsHtml = [];
+
+    for (let cell = 0; cell < totalCells; cell++) {
+      const dayNum = cell - firstWeekday + 1;
+      if (dayNum < 1 || dayNum > daysInMonth) {
+        cellsHtml.push('<div class="min-h-24 bg-canvas/60 p-2.5"></div>');
+        continue;
+      }
+
+      const weekday = cell % 7;
+      const isSunday = weekday === 0;
+      const dayEvents = byDay.get(dayNum) || [];
+      const hasConflict = dayEvents.length >= 2;
+
+      if (isSunday && dayEvents.length === 0) {
+        freeSundays.push(dayNum);
+      }
+
+      const bgClass = hasConflict
+        ? 'bg-danger-soft/60'
+        : isSunday && dayEvents.length === 0
+          ? 'bg-ok-soft/45'
+          : 'bg-surface';
+
+      const eventsHtml = dayEvents
+        .map(
+          (ev) => `<a href="${ev.href}" class="ui-transition mt-1.5 block rounded-md ${
+            hasConflict
+              ? 'bg-danger text-white hover:opacity-90'
+              : 'bg-ink text-surface hover:bg-accent'
+          } px-2 py-1.5 text-[11px] leading-snug font-medium">
+            <span class="line-clamp-2">${ev.nome}</span>
+            <span class="mt-0.5 block font-mono text-[10px] opacity-80">${ev.cidade}${ev.horario ? ` · ${ev.horario}` : ''}</span>
+          </a>`
+        )
+        .join('');
+
+      const badgeHtml = hasConflict
+        ? '<span class="text-[10px] font-medium text-danger">Choque</span>'
+        : isSunday && dayEvents.length === 0
+          ? '<span class="text-[10px] font-medium text-ok">Livre</span>'
+          : '';
+
+      cellsHtml.push(`
+        <div class="min-h-24 p-2.5 ${bgClass}">
+          <div class="flex items-center justify-between gap-1">
+            <span class="font-mono text-xs font-medium tabular ${isSunday ? 'text-accent' : 'text-ink-secondary'}">
+              ${String(dayNum).padStart(2, '0')}
+            </span>
+            ${badgeHtml}
+          </div>
+          ${eventsHtml}
+        </div>
+      `);
+    }
+
+    if (gridBody) {
+      gridBody.innerHTML = cellsHtml.join('');
+    }
+
+    if (freeSundaysEl) {
+      if (freeSundays.length > 0) {
+        freeSundaysEl.innerHTML = freeSundays
+          .map(
+            (d) => `<span class="rounded-md border hairline bg-canvas px-2.5 py-1 font-mono text-xs font-medium tabular text-ink">
+              dom ${String(d).padStart(2, '0')}/${String(monthNum).padStart(2, '0')}
+            </span>`
+          )
+          .join('');
+      } else {
+        freeSundaysEl.innerHTML =
+          '<p class="text-sm text-ink-secondary">Todos os domingos deste mês já têm prova confirmada.</p>';
+      }
+    }
+
+    if (forecastsCountEl) {
+      forecastsCountEl.textContent = `${forecastsInMonth.length} ${forecastsInMonth.length === 1 ? 'previsão' : 'previsões'}`;
+    }
+
+    if (forecastsListEl) {
+      if (forecastsInMonth.length > 0) {
+        forecastsListEl.innerHTML = forecastsInMonth
+          .map(
+            (ev) => `<a href="${ev.href}" class="ui-transition flex items-center justify-between gap-3 rounded-lg border hairline bg-canvas/70 px-3.5 py-2.5 hover:bg-raised">
+              <div class="min-w-0">
+                <p class="truncate text-sm font-medium text-ink">${ev.nome}</p>
+                <p class="text-xs text-ink-secondary">${ev.cidade} · ${ev.distancias.join(' · ')}</p>
+              </div>
+              <span class="shrink-0 text-xs font-medium text-accent">Detalhes</span>
+            </a>`
+          )
+          .join('');
+      } else {
+        forecastsListEl.innerHTML =
+          '<p class="rounded-lg bg-canvas px-3.5 py-3 text-sm text-ink-muted">Nenhuma prova em previsão sem dia oficial neste mês.</p>';
+      }
+    }
+  }
+
+  for (const tab of tabs) {
+    tab.addEventListener('click', () => {
+      currentMonthIdx = Number(tab.dataset.monthIdx);
+      renderMonth();
+    });
+  }
+
+  prevBtn?.addEventListener('click', () => {
+    currentMonthIdx = (currentMonthIdx + 11) % 12;
+    renderMonth();
+  });
+
+  nextBtn?.addEventListener('click', () => {
+    currentMonthIdx = (currentMonthIdx + 1) % 12;
+    renderMonth();
+  });
+
+  renderMonth();
+</script>

@@ -1,0 +1,50 @@
+[
+  {
+    "id": "corredores-do-vale-pnz",
+    "nome": "Corredores do Vale PNZ",
+    "tipo": "grupo",
+    "cidade": "Petrolina / Juazeiro",
+    "foco": "Comunidade, treinos coletivos e inclusão para todos os níveis",
+    "locaisTreino": "Orla de Petrolina e eventos integrados no Vale",
+    "descricao": "Uma das maiores comunidades de corrida de rua da região, com encontros semanais, treinos abertos, ações solidárias e o tradicional Desafio de fim de ano.",
+    "instagram": "@corredoresdovalepnz",
+    "site": "https://corredoresdovalepnz.com.br/"
+  },
+  {
+    "id": "apa-petrolina",
+    "nome": "APA — Associação Petrolinense de Atletismo",
+    "tipo": "assessoria",
+    "cidade": "Petrolina / Juazeiro",
+    "foco": "Atletismo de base, alto rendimento, fundo e corrida de rua",
+    "locaisTreino": "Pista de atletismo (SESI Petrolina) e polos no Vale",
+    "descricao": "Referência esportiva no Nordeste na formação de atletas, acompanhamento técnico e projetos de corrida de rua e pista em Petrolina e Juazeiro.",
+    "site": "https://apapetrolina.com.br/"
+  },
+  {
+    "id": "luciano-alves-assessoria",
+    "nome": "Luciano Alves Assessoria de Corrida",
+    "tipo": "assessoria",
+    "cidade": "Petrolina",
+    "foco": "Planilhas individualizadas, iniciantes a provas de longa distância",
+    "locaisTreino": "Orla de Petrolina e Parque Josepha Coelho",
+    "descricao": "Assessoria esportiva focada em corrida de rua com acompanhamento técnico presencial e planilhas para evolução segura de pace e distância."
+  },
+  {
+    "id": "zeze-assessoria-esportiva",
+    "nome": "Zezé Assessoria Esportiva",
+    "tipo": "assessoria",
+    "cidade": "Petrolina",
+    "foco": "Corrida de rua e condicionamento físico",
+    "locaisTreino": "Petrolina — Orla e parques",
+    "descricao": "Treinamento direcionado para corredores amadores e experientes, com suporte em provas locais e preparação para 5K, 10K e 21K."
+  },
+  {
+    "id": "rafaela-santos-assessoria",
+    "nome": "Rafaela Santos Assessoria Esportiva",
+    "tipo": "assessoria",
+    "cidade": "Petrolina",
+    "foco": "Treinamento personalizado de corrida e qualidade de vida",
+    "locaisTreino": "Petrolina — Orla e Parque Josepha Coelho",
+    "descricao": "Acompanhamento individualizado voltado para quem quer começar a correr com constância ou baixar o tempo nas provas do calendário regional."
+  }
+]
