@@ -5,3 +5,10 @@ export const SITE_CONTACT = {
   email: 'contato@correvale.com.br',
   instagram: '@correvale',
 };
+
+export const SITE_ANALYTICS = {
+  // Google Analytics 4 — crie uma propriedade gratuita em analytics.google.com e cole o ID "G-XXXXXXXXXX"
+  gaMeasurementId: '',
+  // Cloudflare Web Analytics (opcional, sem cookies) — crie em dash.cloudflare.com e cole o token
+  cloudflareBeaconToken: '',
+};

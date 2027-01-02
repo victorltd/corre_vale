@@ -45,7 +45,7 @@ const dicasVale: { icon: IconName; titulo: string; texto: string }[] = [
   />
 
   <div class="mx-auto max-w-6xl px-4 py-10 sm:px-6">
-    <div class="grid gap-5 md:grid-cols-3">
+    <div class="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
       <a
         href={withBase('/onde-treinar/')}
         class="ui-transition group rounded-2xl border hairline bg-surface p-6 surface-shadow hover:border-[rgb(31_27_22/0.22)]"
@@ -93,6 +93,23 @@ const dicasVale: { icon: IconName; titulo: string; texto: string }[] = [
         </p>
         <span class="mt-4 inline-flex items-center gap-1 text-xs font-medium text-accent">
           Abrir plataformas
+          <Icon name="arrow-right" class="h-3.5 w-3.5" />
+        </span>
+      </a>
+
+      <a
+        href={withBase('/equipamentos/')}
+        class="ui-transition group rounded-2xl border hairline bg-surface p-6 surface-shadow hover:border-[rgb(31_27_22/0.22)]"
+      >
+        <span class="text-ink-muted group-hover:text-accent ui-transition">
+          <Icon name="shopping-bag" class="h-5 w-5" />
+        </span>
+        <h2 class="mt-4 text-lg font-medium text-ink">Equipamentos no calor</h2>
+        <p class="mt-1.5 text-sm leading-relaxed text-ink-secondary">
+          Proteção solar, hidratação, tênis para a orla, relógios GPS e nutrição para o clima do Vale.
+        </p>
+        <span class="mt-4 inline-flex items-center gap-1 text-xs font-medium text-accent">
+          Ver recomendações
           <Icon name="arrow-right" class="h-3.5 w-3.5" />
         </span>
       </a>

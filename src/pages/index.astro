@@ -2,6 +2,7 @@
 import { getCollection } from 'astro:content';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import CorridaCard from '../components/CorridaCard.astro';
+import ParceirosStrip from '../components/ParceirosStrip.astro';
 import Icon from '../components/Icon.astro';
 import TrackLines from '../components/TrackLines.astro';
 import {
@@ -107,6 +108,9 @@ const jsonLd = {
           <a
             href={withBase('/ics/corre-vale-2027.ics')}
             download="corre-vale-2027.ics"
+            data-track-event="calendario_ics"
+            data-track-category="calendario"
+            data-track-label="corre-vale-2027"
             class="ui-transition inline-flex h-11 items-center gap-2 rounded-lg border border-white/30 bg-river/65 px-4 text-sm font-semibold text-white backdrop-blur-xs hover:bg-river/85 active:scale-[0.98]"
           >
             <Icon name="download" class="h-4 w-4" />
@@ -179,6 +183,9 @@ const jsonLd = {
                 href={nextRace.linkInscricao}
                 target="_blank"
                 rel="noopener noreferrer"
+                data-track-event="inscricao_click"
+                data-track-category={nextRace.plataforma || 'inscricao'}
+                data-track-label={`${nextRace.nome} (hero)`}
                 class="ui-transition inline-flex h-10 items-center gap-1.5 rounded-lg bg-accent px-4 text-xs font-semibold text-white hover:bg-accent-hover active:scale-[0.98]"
               >
                 Inscrever-se
@@ -497,20 +504,23 @@ const jsonLd = {
         </a>
 
         <a
-          href={withBase('/calculadora/')}
+          href={withBase('/equipamentos/')}
           class="ui-transition group rounded-xl border hairline bg-surface p-5 surface-shadow hover:border-river/30"
         >
           <span class="inline-flex h-9 w-9 items-center justify-center rounded-lg bg-river-soft text-river ui-transition group-hover:bg-accent group-hover:text-white">
-            <Icon name="calculator" class="h-4 w-4" />
+            <Icon name="shopping-bag" class="h-4 w-4" />
           </span>
-          <h3 class="mt-3.5 text-base font-bold text-river">Calculadora de pace</h3>
+          <h3 class="mt-3.5 text-base font-bold text-river">Equipamentos no calor</h3>
           <p class="mt-1 text-sm leading-relaxed text-ink-secondary">
-            Ritmo por km, tabela completa de parciais e projeção para 5K, 7K, 10K, 14K, 15K e 21K.
+            Proteção solar, hidratação, tênis para asfalto/bloquete, relógios GPS e eletrólitos.
           </p>
         </a>
       </div>
     </div>
   </section>
+
+  <!-- Faixa discreta Parceiros do Vale -->
+  <ParceirosStrip />
 </BaseLayout>
 
 <script>

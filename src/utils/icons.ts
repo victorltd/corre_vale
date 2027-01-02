@@ -29,4 +29,7 @@ export type IconName =
   | 'flag'
   | 'info'
   | 'mail'
-  | 'message';
+  | 'message'
+  | 'shopping-bag'
+  | 'handshake'
+  | 'bar-chart';

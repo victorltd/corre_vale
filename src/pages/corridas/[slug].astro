@@ -209,6 +209,9 @@ const jsonLd = corrida.data
                 type="button"
                 id="copy-coupon-btn"
                 data-coupon={corrida.cupom.codigo}
+                data-track-event="cupom_copy"
+                data-track-category="corrida"
+                data-track-label={corrida.cupom.codigo}
                 class="ui-transition inline-flex h-10 shrink-0 items-center justify-center gap-1.5 rounded-lg bg-accent px-4 text-sm font-medium text-white hover:bg-accent-hover active:scale-[0.98]"
               >
                 <Icon name="copy" class="h-4 w-4" />
@@ -251,11 +254,14 @@ const jsonLd = corrida.data
                 Link verificado em {corrida.plataforma}
               </p>
 
-              <a
-                href={corrida.linkInscricao}
-                target="_blank"
-                rel="noopener noreferrer"
-                class:list={[
+            <a
+              href={corrida.linkInscricao}
+              target="_blank"
+              rel="noopener noreferrer"
+              data-track-event="inscricao_click"
+              data-track-category={corrida.plataforma || 'inscricao'}
+              data-track-label={`${corrida.nome} (detalhe)`}
+              class:list={[
                   'ui-transition mt-4 flex h-11 w-full items-center justify-center gap-2 rounded-lg px-4 text-sm font-medium active:scale-[0.98]',
                   corrida.status === 'inscricoes-abertas'
                     ? 'bg-accent text-white hover:bg-accent-hover'

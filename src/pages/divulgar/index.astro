@@ -1,20 +1,25 @@
 ---
+import { getCollection } from 'astro:content';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import PageBanner from '../../components/PageBanner.astro';
 import Icon from '../../components/Icon.astro';
 import { SITE_CONTACT } from '../../config/site';
 import { withBase } from '../../utils/url';
+
+const corridas = (await getCollection('corridas')).map((c) => c.data);
+const totalProvas = corridas.length;
+const totalConfirmadas = corridas.filter((c) => c.dataConfirmada).length;
 ---
 
 <BaseLayout
-  title="Divulgue sua corrida, cupom ou assessoria"
-  description="Envie sua corrida de rua, triathlon, prova de obstáculos, cupom de desconto ou assessoria esportiva para aparecer gratuitamente no calendário do Corre Vale."
+  title="Divulgue sua corrida ou anuncie no Corre Vale"
+  description="Envie sua corrida de rua, cupom de desconto ou assessoria gratuitamente, ou conheça os formatos de parceria e Mídia Kit do Corre Vale em Petrolina, Juazeiro e Sobradinho."
   canonicalPath="/divulgar/"
 >
   <PageBanner
     eyebrow="Organizadores, assessorias e parceiros"
-    title="Divulgue no Corre Vale"
-    description="Coloque sua corrida, cupom de desconto ou assessoria esportiva no calendário consultado por atletas de Petrolina (PE), Juazeiro (BA) e Sobradinho (BA)."
+    title="Divulgue e anuncie no Corre Vale"
+    description="Cadastre gratuitamente sua corrida, cupom ou assessoria — ou conheça os formatos de destaque e patrocínio para falar direto com o público corredor de Petrolina (PE), Juazeiro (BA) e Sobradinho (BA)."
   >
     <a
       slot="action"
@@ -27,16 +32,124 @@ import { withBase } from '../../utils/url';
   </PageBanner>
 
   <div class="mx-auto max-w-6xl px-4 py-10 sm:px-6">
+    <!-- Seção Anuncie & Mídia Kit -->
+    <section id="anuncie" class="mb-12 scroll-mt-24">
+      <div class="flex flex-col justify-between gap-4 border-b hairline pb-5 md:flex-row md:items-end">
+        <div>
+          <p class="font-mono text-xs text-accent">Anuncie · Mídia Kit</p>
+          <h2 class="mt-1 text-2xl font-bold text-river">
+            Formatos de destaque e parceria local
+          </h2>
+          <p class="mt-1.5 max-w-2xl text-sm leading-relaxed text-ink-secondary">
+            A listagem básica de corridas e assessorias é gratuita. Para organizadores e marcas que
+            buscam mais visibilidade no Vale do São Francisco, oferecemos formatos limpos e sem poluição visual.
+          </p>
+        </div>
+
+        <div class="flex shrink-0 gap-5 rounded-xl border hairline bg-surface px-4 py-3 font-mono text-xs surface-shadow">
+          <div>
+            <span class="block text-lg leading-none font-semibold text-river">{totalProvas}</span>
+            <span class="mt-1 block font-sans text-[11px] text-ink-muted">provas em 2027</span>
+          </div>
+          <div>
+            <span class="block text-lg leading-none font-semibold text-accent">{totalConfirmadas}</span>
+            <span class="mt-1 block font-sans text-[11px] text-ink-muted">confirmadas</span>
+          </div>
+          <div>
+            <span class="block text-lg leading-none font-semibold text-river">3</span>
+            <span class="mt-1 block font-sans text-[11px] text-ink-muted">cidades-polo</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="mt-6 grid gap-5 md:grid-cols-3">
+        <article class="flex flex-col justify-between rounded-2xl border hairline border-t-2 border-t-accent bg-surface p-6 surface-shadow">
+          <div>
+            <span class="inline-flex h-9 w-9 items-center justify-center rounded-lg bg-accent-soft text-accent">
+              <Icon name="megaphone" class="h-4 w-4" />
+            </span>
+            <h3 class="mt-4 text-lg font-bold text-river">Destaque de Prova</h3>
+            <p class="mt-1.5 text-sm leading-relaxed text-ink-secondary">
+              Para organizadores que querem acelerar o giro de lotes em Petrolina, Juazeiro e Sobradinho.
+            </p>
+            <ul class="mt-4 space-y-2 text-xs text-ink-secondary">
+              <li>• Posição de destaque no topo do calendário</li>
+              <li>• Vitrine de cupom exclusivo na central de cupons</li>
+              <li>• Opção de cobertura aérea com drone na largada</li>
+            </ul>
+          </div>
+          <button
+            type="button"
+            data-preset-tipo="anunciar"
+            data-preset-obs="Tenho interesse no pacote de Destaque de Prova."
+            class="preset-anuncio-btn ui-transition mt-5 inline-flex h-9 w-full items-center justify-center rounded-lg bg-accent px-4 text-xs font-semibold text-white hover:bg-accent-hover"
+          >
+            Solicitar proposta
+          </button>
+        </article>
+
+        <article class="flex flex-col justify-between rounded-2xl border hairline bg-surface p-6 surface-shadow">
+          <div>
+            <span class="inline-flex h-9 w-9 items-center justify-center rounded-lg bg-river-soft text-river">
+              <Icon name="handshake" class="h-4 w-4" />
+            </span>
+            <h3 class="mt-4 text-lg font-bold text-river">Parceiro do Corredor</h3>
+            <p class="mt-1.5 text-sm leading-relaxed text-ink-secondary">
+              Ideal para fisioterapia esportiva, nutrição, lojas de corrida, óticas, academias e assessorias.
+            </p>
+            <ul class="mt-4 space-y-2 text-xs text-ink-secondary">
+              <li>• Presença fixa na faixa Parceiros do Vale na Home</li>
+              <li>• Link rastreado para WhatsApp, Instagram ou site</li>
+              <li>• Espaço para benefício exclusivo aos corredores</li>
+            </ul>
+          </div>
+          <button
+            type="button"
+            data-preset-tipo="anunciar"
+            data-preset-obs="Tenho interesse em ser Parceiro do Corredor no Corre Vale."
+            class="preset-anuncio-btn ui-transition mt-5 inline-flex h-9 w-full items-center justify-center rounded-lg bg-river px-4 text-xs font-semibold text-white hover:bg-river-hover"
+          >
+            Quero ser parceiro
+          </button>
+        </article>
+
+        <article class="flex flex-col justify-between rounded-2xl border hairline bg-surface p-6 surface-shadow">
+          <div>
+            <span class="inline-flex h-9 w-9 items-center justify-center rounded-lg bg-river-soft text-river">
+              <Icon name="ticket" class="h-4 w-4" />
+            </span>
+            <h3 class="mt-4 text-lg font-bold text-river">Cupom e Afiliação</h3>
+            <p class="mt-1.5 text-sm leading-relaxed text-ink-secondary">
+              Para provas, plataformas de fotos esportivas e lojas com código de desconto para a comunidade.
+            </p>
+            <ul class="mt-4 space-y-2 text-xs text-ink-secondary">
+              <li>• Cópia do código em um clique na página de Cupons</li>
+              <li>• Selo de cupom ativo direto no card da corrida</li>
+              <li>• Acompanhamento de cliques via relatório mensal</li>
+            </ul>
+          </div>
+          <button
+            type="button"
+            data-preset-tipo="cupom"
+            data-preset-obs="Quero cadastrar um cupom de desconto para os corredores do Vale."
+            class="preset-anuncio-btn ui-transition mt-5 inline-flex h-9 w-full items-center justify-center rounded-lg border hairline bg-raised px-4 text-xs font-semibold text-river hover:bg-raised-hover"
+          >
+            Enviar cupom
+          </button>
+        </article>
+      </div>
+    </section>
+
     <!-- Formulário + Prévia -->
-    <div class="grid items-start gap-8 lg:grid-cols-12">
+    <div id="formulario" class="grid items-start gap-8 scroll-mt-24 lg:grid-cols-12">
       <form
         id="submit-form"
         class="space-y-5 rounded-2xl border hairline bg-surface p-6 surface-shadow sm:p-8 lg:col-span-7"
       >
         <div>
-          <h2 class="text-lg font-medium text-ink">Informações do envio</h2>
+          <h2 class="text-lg font-bold text-river">Envie suas informações</h2>
           <p class="mt-1 text-sm text-ink-secondary">
-            Preencha os dados abaixo e envie em um clique pelo WhatsApp ou por e-mail.
+            Preencha os campos abaixo para cadastrar uma prova gratuita, enviar cupom ou solicitar o Mídia Kit.
           </p>
         </div>
 
@@ -47,9 +160,10 @@ import { withBase } from '../../utils/url';
             </label>
             <select
               id="f-tipo"
-              class="mt-1.5 h-10 w-full rounded-lg border hairline bg-canvas/70 px-3 text-sm text-ink focus:border-accent focus:bg-surface focus:outline-none"
+              class="mt-1.5 h-10 w-full rounded-lg border hairline bg-raised/60 px-3 text-sm text-ink focus:border-accent focus:bg-surface focus:outline-none"
             >
-              <option value="corrida">Nova corrida ou evento</option>
+              <option value="corrida">Nova corrida ou evento (grátis)</option>
+              <option value="anunciar">Quero anunciar / ser parceiro</option>
               <option value="cupom">Cupom de desconto</option>
               <option value="assessoria">Assessoria ou grupo de corrida</option>
               <option value="atualizacao">Atualizar prova já listada</option>
@@ -62,7 +176,7 @@ import { withBase } from '../../utils/url';
             </label>
             <select
               id="f-cidade"
-              class="mt-1.5 h-10 w-full rounded-lg border hairline bg-canvas/70 px-3 text-sm text-ink focus:border-accent focus:bg-surface focus:outline-none"
+              class="mt-1.5 h-10 w-full rounded-lg border hairline bg-raised/60 px-3 text-sm text-ink focus:border-accent focus:bg-surface focus:outline-none"
             >
               <option value="Petrolina - PE">Petrolina - PE</option>
               <option value="Juazeiro - BA">Juazeiro - BA</option>
@@ -75,65 +189,65 @@ import { withBase } from '../../utils/url';
 
         <div>
           <label for="f-nome" class="block text-xs font-medium text-ink-secondary">
-            Nome da prova, assessoria ou parceiro
+            Nome da prova, assessoria ou empresa
           </label>
           <input
             id="f-nome"
             type="text"
             required
-            placeholder="Ex: 4ª Corrida da Orla de Petrolina"
-            class="mt-1.5 h-10 w-full rounded-lg border hairline bg-canvas/70 px-3.5 text-sm text-ink placeholder:text-ink-muted focus:border-accent focus:bg-surface focus:outline-none"
+            placeholder="Ex: 4ª Corrida da Orla de Petrolina ou Clínica FisioVale"
+            class="mt-1.5 h-10 w-full rounded-lg border hairline bg-raised/60 px-3.5 text-sm text-ink placeholder:text-ink-muted focus:border-accent focus:bg-surface focus:outline-none"
           />
         </div>
 
         <div class="grid gap-4 sm:grid-cols-2">
           <div>
             <label for="f-data" class="block text-xs font-medium text-ink-secondary">
-              Data ou mês previsto
+              Data ou mês previsto (se aplicável)
             </label>
             <input
               id="f-data"
               type="text"
               placeholder="Ex: 18/07/2027 às 06:00"
-              class="mt-1.5 h-10 w-full rounded-lg border hairline bg-canvas/70 px-3.5 text-sm text-ink placeholder:text-ink-muted focus:border-accent focus:bg-surface focus:outline-none"
+              class="mt-1.5 h-10 w-full rounded-lg border hairline bg-raised/60 px-3.5 text-sm text-ink placeholder:text-ink-muted focus:border-accent focus:bg-surface focus:outline-none"
             />
           </div>
 
           <div>
             <label for="f-distancias" class="block text-xs font-medium text-ink-secondary">
-              Percursos e modalidade
+              Percursos / segmento
             </label>
             <input
               id="f-distancias"
               type="text"
-              placeholder="Ex: 5K, 10K · Corrida de rua"
-              class="mt-1.5 h-10 w-full rounded-lg border hairline bg-canvas/70 px-3.5 text-sm text-ink placeholder:text-ink-muted focus:border-accent focus:bg-surface focus:outline-none"
+              placeholder="Ex: 5K, 10K ou Fisioterapia esportiva"
+              class="mt-1.5 h-10 w-full rounded-lg border hairline bg-raised/60 px-3.5 text-sm text-ink placeholder:text-ink-muted focus:border-accent focus:bg-surface focus:outline-none"
             />
           </div>
         </div>
 
         <div>
           <label for="f-link" class="block text-xs font-medium text-ink-secondary">
-            Link oficial de inscrição ou Instagram
+            Link oficial de inscrição, site ou Instagram
           </label>
           <input
             id="f-link"
             type="text"
-            placeholder="https://cronoschip.com.br/... ou @perfil"
-            class="mt-1.5 h-10 w-full rounded-lg border hairline bg-canvas/70 px-3.5 text-sm text-ink placeholder:text-ink-muted focus:border-accent focus:bg-surface focus:outline-none"
+            placeholder="https://... ou @perfil"
+            class="mt-1.5 h-10 w-full rounded-lg border hairline bg-raised/60 px-3.5 text-sm text-ink placeholder:text-ink-muted focus:border-accent focus:bg-surface focus:outline-none"
           />
         </div>
 
         <div class="grid gap-4 sm:grid-cols-2">
           <div>
             <label for="f-cupom" class="block text-xs font-medium text-ink-secondary">
-              Cupom de desconto (opcional)
+              Cupom ou benefício (opcional)
             </label>
             <input
               id="f-cupom"
               type="text"
               placeholder="Ex: CORREVALE10 (10% OFF)"
-              class="mt-1.5 h-10 w-full rounded-lg border hairline bg-canvas/70 px-3.5 text-sm text-ink placeholder:text-ink-muted focus:border-accent focus:bg-surface focus:outline-none"
+              class="mt-1.5 h-10 w-full rounded-lg border hairline bg-raised/60 px-3.5 text-sm text-ink placeholder:text-ink-muted focus:border-accent focus:bg-surface focus:outline-none"
             />
           </div>
 
@@ -146,27 +260,27 @@ import { withBase } from '../../utils/url';
               type="text"
               required
               placeholder="Nome + WhatsApp ou Instagram"
-              class="mt-1.5 h-10 w-full rounded-lg border hairline bg-canvas/70 px-3.5 text-sm text-ink placeholder:text-ink-muted focus:border-accent focus:bg-surface focus:outline-none"
+              class="mt-1.5 h-10 w-full rounded-lg border hairline bg-raised/60 px-3.5 text-sm text-ink placeholder:text-ink-muted focus:border-accent focus:bg-surface focus:outline-none"
             />
           </div>
         </div>
 
         <div>
           <label for="f-obs" class="block text-xs font-medium text-ink-secondary">
-            Local de largada, retirada de kit ou detalhes extras
+            Detalhes extras
           </label>
           <textarea
             id="f-obs"
             rows="3"
-            placeholder="Local da largada, kit, categorias ou virada de lote"
-            class="mt-1.5 w-full rounded-lg border hairline bg-canvas/70 px-3.5 py-2.5 text-sm text-ink placeholder:text-ink-muted focus:border-accent focus:bg-surface focus:outline-none"
+            placeholder="Local da largada, kit, categorias ou formato de parceria desejado"
+            class="mt-1.5 w-full rounded-lg border hairline bg-raised/60 px-3.5 py-2.5 text-sm text-ink placeholder:text-ink-muted focus:border-accent focus:bg-surface focus:outline-none"
           ></textarea>
         </div>
 
         <div class="flex flex-wrap gap-2.5 pt-2">
           <button
             type="submit"
-            class="ui-transition inline-flex h-10 flex-1 items-center justify-center gap-2 rounded-lg bg-accent px-4 text-sm font-medium text-white hover:bg-accent-hover active:scale-[0.98]"
+            class="ui-transition inline-flex h-10 flex-1 items-center justify-center gap-2 rounded-lg bg-accent px-4 text-sm font-semibold text-white hover:bg-accent-hover active:scale-[0.98]"
           >
             <Icon name="message" class="h-4 w-4" />
             Enviar pelo WhatsApp
@@ -174,7 +288,7 @@ import { withBase } from '../../utils/url';
           <button
             type="button"
             id="send-email-btn"
-            class="ui-transition inline-flex h-10 flex-1 items-center justify-center gap-2 rounded-lg border hairline bg-canvas px-4 text-sm font-medium text-ink hover:bg-raised active:scale-[0.98]"
+            class="ui-transition inline-flex h-10 flex-1 items-center justify-center gap-2 rounded-lg border hairline bg-surface px-4 text-sm font-semibold text-river hover:bg-raised active:scale-[0.98]"
           >
             <Icon name="mail" class="h-4 w-4 text-ink-muted" />
             Enviar por e-mail
@@ -182,7 +296,7 @@ import { withBase } from '../../utils/url';
           <button
             type="button"
             id="copy-summary-btn"
-            class="ui-transition inline-flex h-10 items-center justify-center gap-1.5 rounded-lg border hairline bg-canvas px-3.5 text-sm font-medium text-ink hover:bg-raised active:scale-[0.98]"
+            class="ui-transition inline-flex h-10 items-center justify-center gap-1.5 rounded-lg border hairline bg-surface px-3.5 text-sm font-semibold text-river hover:bg-raised active:scale-[0.98]"
           >
             <Icon name="copy" class="h-4 w-4 text-ink-muted" />
             <span id="copy-summary-label">Copiar</span>
@@ -194,29 +308,29 @@ import { withBase } from '../../utils/url';
       <aside class="space-y-6 lg:col-span-5">
         <div class="rounded-2xl border hairline bg-surface p-6 surface-shadow">
           <p class="text-xs text-ink-muted">Prévia da mensagem</p>
-          <h3 class="mt-1 text-base font-medium text-ink">Resumo formatado</h3>
+          <h3 class="mt-1 text-base font-bold text-river">Resumo formatado</h3>
           <pre
             id="message-preview"
-            class="mt-3 overflow-x-auto rounded-xl border hairline bg-canvas p-4 font-sans text-xs leading-relaxed whitespace-pre-wrap text-ink-secondary"
+            class="mt-3 overflow-x-auto rounded-xl border hairline bg-raised/60 p-4 font-sans text-xs leading-relaxed whitespace-pre-wrap text-ink-secondary"
           ></pre>
         </div>
 
         <div class="rounded-2xl border hairline bg-raised/60 p-6">
-          <h3 class="text-base font-medium text-ink">
+          <h3 class="text-base font-bold text-river">
             Critérios de publicação
           </h3>
           <ul class="mt-3 space-y-2.5 text-sm leading-relaxed text-ink-secondary">
             <li>
-              <strong class="font-medium text-ink">Datas confirmadas:</strong> publicadas com dia
+              <strong class="font-semibold text-river">Datas confirmadas:</strong> publicadas com dia
               exato, horário e botão direto para o link oficial de inscrição.
             </li>
             <li>
-              <strong class="font-medium text-ink">Eventos em planejamento:</strong> listados como
+              <strong class="font-semibold text-river">Eventos em planejamento:</strong> listados como
               previsão mensal até a confirmação da data e do regulamento.
             </li>
             <li>
-              <strong class="font-medium text-ink">Cupons de desconto:</strong> ganham destaque no
-              card da prova e na página de cupons.
+              <strong class="font-semibold text-river">Parcerias transparentes:</strong> destaques
+              comerciais respeitam o design limpo e a relevância para o corredor do Vale.
             </li>
           </ul>
         </div>
@@ -240,9 +354,11 @@ import { withBase } from '../../utils/url';
   const emailBtn = document.getElementById('send-email-btn');
   const copyBtn = document.getElementById('copy-summary-btn');
   const copyLabel = document.getElementById('copy-summary-label');
+  const presetBtns = Array.from(document.querySelectorAll('.preset-anuncio-btn'));
 
   const tipoLabels = {
     corrida: 'Nova corrida / evento',
+    anunciar: 'Anuncie / Parceria Corre Vale',
     cupom: 'Cupom de desconto',
     assessoria: 'Assessoria / grupo de corrida',
     atualizacao: 'Atualização de prova',
@@ -262,9 +378,9 @@ import { withBase } from '../../utils/url';
       `*Nome:* ${fNome?.value?.trim() || '(a preencher)'}`,
       `*Cidade:* ${fCidade?.value || 'Petrolina - PE'}`,
       fData?.value?.trim() ? `*Data / Mês:* ${fData.value.trim()}` : '',
-      fDistancias?.value?.trim() ? `*Percursos / Modalidade:* ${fDistancias.value.trim()}` : '',
+      fDistancias?.value?.trim() ? `*Percursos / Segmento:* ${fDistancias.value.trim()}` : '',
       fLink?.value?.trim() ? `*Link / Instagram:* ${fLink.value.trim()}` : '',
-      fCupom?.value?.trim() ? `*Cupom de desconto:* ${fCupom.value.trim()}` : '',
+      fCupom?.value?.trim() ? `*Cupom / Benefício:* ${fCupom.value.trim()}` : '',
       fObs?.value?.trim() ? `*Detalhes:* ${fObs.value.trim()}` : '',
       `*Enviado por:* ${fContato?.value?.trim() || '(a preencher)'}`,
     ];
@@ -275,6 +391,18 @@ import { withBase } from '../../utils/url';
     if (previewEl) {
       previewEl.textContent = buildMessage();
     }
+  }
+
+  for (const btn of presetBtns) {
+    btn.addEventListener('click', () => {
+      const tipo = btn.dataset.presetTipo;
+      const obs = btn.dataset.presetObs;
+      if (fTipo && tipo) fTipo.value = tipo;
+      if (fObs && obs) fObs.value = obs;
+      updatePreview();
+      document.getElementById('formulario')?.scrollIntoView({ behavior: 'smooth' });
+      fNome?.focus();
+    });
   }
 
   for (const el of [fTipo, fCidade, fNome, fData, fDistancias, fLink, fCupom, fContato, fObs]) {

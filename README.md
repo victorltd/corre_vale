@@ -103,9 +103,33 @@ Todas as provas ficam em **`src/data/corridas.json`**. Você pode editar diretam
 
 Os demais dados ficam em:
 - `src/data/cupons.json` (cupons gerais de fotos, lojas e assessorias; cupons de corridas específicas podem ser colocados direto dentro da corrida em `src/data/corridas.json` e aparecem automaticamente na página `/cupons/`)
+- `src/data/parceiros.json` (patrocinadores e parceiros locais exibidos na faixa **Parceiros do Vale** na Home)
+- `src/data/equipamentos.json` (recomendações da página `/equipamentos/` prontas para trocar pelas suas URLs de afiliado Amazon / Mercado Livre / Centauro)
 - `src/data/onde-treinar.json`
 - `src/data/assessorias.json`
 - `src/data/fotos.json`
+
+### Ativar Analytics gratuito (GA4 ou Cloudflare Web Analytics)
+
+Em **`src/config/site.ts`**, preencha um (ou ambos) dos campos em `SITE_ANALYTICS`:
+- `gaMeasurementId`: cole o ID `G-XXXXXXXXXX` criado gratuitamente no Google Analytics 4 (já envia eventos automáticos `inscricao_click`, `cupom_copy`, `calendario_ics`, `afiliado_click` e `parceiro_click`).
+- `cloudflareBeaconToken`: cole o token gratuito do Cloudflare Web Analytics (sem cookies).
+
+### Modelo para cadastrar um parceiro em `src/data/parceiros.json`
+
+```json
+{
+  "id": "clinica-fisiovale",
+  "nome": "Clínica FisioVale",
+  "segmento": "Fisioterapia Esportiva",
+  "cidade": "Petrolina - PE",
+  "descricao": "Recovery pós-prova, liberação miofascial e prevenção de lesões para corredores.",
+  "beneficio": "10% OFF para leitores do Corre Vale",
+  "url": "https://instagram.com/exemplo",
+  "destaque": true,
+  "ativo": true
+}
+```
 
 ### Modelo para cadastrar um cupom avulso em `src/data/cupons.json`
 

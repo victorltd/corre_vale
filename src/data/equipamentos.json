@@ -1,0 +1,172 @@
+[
+  {
+    "id": "viseira-dry-fit-corrida",
+    "nome": "Viseira ou Boné Dry-Fit Ultraleve",
+    "categoria": "protecao-solar",
+    "paraQuem": "Todos os níveis (5K a 21K)",
+    "motivoVale": "Nas orlas de Petrolina e Juazeiro quase não há sombra contínua. Uma viseira leve protege o rosto do sol forte sem reter calor no topo da cabeça.",
+    "faixaPreco": "R$ 45 a R$ 120",
+    "destaque": "Essencial na Orla",
+    "ofertas": [
+      {
+        "loja": "Amazon",
+        "url": "https://www.amazon.com.br/s?k=viseira+corrida+dry+fit"
+      },
+      {
+        "loja": "Mercado Livre",
+        "url": "https://lista.mercadolivre.com.br/viseira-corrida-dry-fit"
+      },
+      {
+        "loja": "Centauro",
+        "url": "https://www.centauro.com.br/busca?q=viseira+corrida"
+      }
+    ]
+  },
+  {
+    "id": "oculos-esportivo-uv400",
+    "nome": "Óculos Esportivo UV400 (Leve e Antideslizante)",
+    "categoria": "protecao-solar",
+    "paraQuem": "Treinos após 06h30 e provas matinais",
+    "motivoVale": "Reduz o reflexo intenso do sol na água do Rio São Francisco e no asfalto da Av. Cardoso de Sá, evitando tensão ocular durante a prova.",
+    "faixaPreco": "R$ 90 a R$ 280",
+    "destaque": "Proteção UV400",
+    "ofertas": [
+      {
+        "loja": "Amazon",
+        "url": "https://www.amazon.com.br/s?k=oculos+corrida+uv400"
+      },
+      {
+        "loja": "Mercado Livre",
+        "url": "https://lista.mercadolivre.com.br/oculos-corrida-uv400"
+      },
+      {
+        "loja": "Centauro",
+        "url": "https://www.centauro.com.br/busca?q=oculos+corrida"
+      }
+    ]
+  },
+  {
+    "id": "protetor-solar-esportivo",
+    "nome": "Protetor Solar Esportivo FPS 50+ (Resistente ao Suor)",
+    "categoria": "protecao-solar",
+    "paraQuem": "Treinos ao amanhecer e provas de domingo",
+    "motivoVale": "Fórmulas comuns escorrem e ardem nos olhos com o suor forte do clima semiárido. Prefira versões esportivas em bastão ou gel seco.",
+    "faixaPreco": "R$ 55 a R$ 110",
+    "ofertas": [
+      {
+        "loja": "Amazon",
+        "url": "https://www.amazon.com.br/s?k=protetor+solar+esportivo+corrida+fps+50"
+      },
+      {
+        "loja": "Mercado Livre",
+        "url": "https://lista.mercadolivre.com.br/protetor-solar-esportivo-corrida"
+      }
+    ]
+  },
+  {
+    "id": "cinto-hidratacao-soft-flask",
+    "nome": "Cinto de Hidratação + Soft Flask (250 ml a 500 ml)",
+    "categoria": "hidratacao",
+    "paraQuem": "Treinos acima de 45 min, 10K, 14K e 21K",
+    "motivoVale": "Permite carregar água gelada, celular e chave sem balançar na cintura nos longões entre Petrolina e Juazeiro pela Ponte Presidente Dutra.",
+    "faixaPreco": "R$ 75 a R$ 190",
+    "destaque": "Ideal para longões",
+    "ofertas": [
+      {
+        "loja": "Amazon",
+        "url": "https://www.amazon.com.br/s?k=cinto+hidratacao+corrida+soft+flask"
+      },
+      {
+        "loja": "Mercado Livre",
+        "url": "https://lista.mercadolivre.com.br/cinto-hidratacao-corrida-soft-flask"
+      },
+      {
+        "loja": "Centauro",
+        "url": "https://www.centauro.com.br/busca?q=cinto+hidratacao+corrida"
+      }
+    ]
+  },
+  {
+    "id": "tenis-amortecimento-asfalto",
+    "nome": "Tênis de Amortecimento Diário (Asfalto e Bloquete)",
+    "categoria": "calcados",
+    "paraQuem": "Iniciantes e rodagens diárias na Orla",
+    "motivoVale": "Os calçadões da Orla de Petrolina e Juazeiro alternam bloquetes e asfalto firme — um tênis ventilado com bom amortecimento reduz o impacto nas articulações.",
+    "faixaPreco": "R$ 320 a R$ 650",
+    "destaque": "Custo-benefício",
+    "ofertas": [
+      {
+        "loja": "Amazon",
+        "url": "https://www.amazon.com.br/s?k=tenis+corrida+amortecimento+olympikus+corre"
+      },
+      {
+        "loja": "Centauro",
+        "url": "https://www.centauro.com.br/busca?q=tenis+corrida+amortecimento"
+      },
+      {
+        "loja": "Mercado Livre",
+        "url": "https://lista.mercadolivre.com.br/tenis-corrida-amortecimento"
+      }
+    ]
+  },
+  {
+    "id": "meia-poliamida-antibolha",
+    "nome": "Meia de Corrida em Poliamida (Anti-bolha)",
+    "categoria": "calcados",
+    "paraQuem": "Provas de 10K a 21K e treinos no calor",
+    "motivoVale": "Diferente do algodão, a poliamida seca rápido com o suor intenso e evita atrito e bolhas nos pés em provas longas como a Meia da Fruticultura.",
+    "faixaPreco": "R$ 35 a R$ 80",
+    "ofertas": [
+      {
+        "loja": "Amazon",
+        "url": "https://www.amazon.com.br/s?k=meia+corrida+poliamida+anti+bolha"
+      },
+      {
+        "loja": "Centauro",
+        "url": "https://www.centauro.com.br/busca?q=meia+corrida+poliamida"
+      },
+      {
+        "loja": "Mercado Livre",
+        "url": "https://lista.mercadolivre.com.br/meia-corrida-poliamida"
+      }
+    ]
+  },
+  {
+    "id": "relogio-gps-corrida",
+    "nome": "Relógio GPS para Controle de Pace e Distância",
+    "categoria": "relogios",
+    "paraQuem": "Quem quer evoluir o ritmo e treinar por planilhas",
+    "motivoVale": "Ajuda a não sair rápido demais no calor do Vale e controla com precisão seus tiros no Parque Josepha Coelho ou Parque do Povo.",
+    "faixaPreco": "R$ 550 a R$ 1.800",
+    "destaque": "Mais procurado",
+    "ofertas": [
+      {
+        "loja": "Amazon",
+        "url": "https://www.amazon.com.br/s?k=relogio+gps+corrida+garmin+amazfit"
+      },
+      {
+        "loja": "Mercado Livre",
+        "url": "https://lista.mercadolivre.com.br/relogio-gps-corrida"
+      }
+    ]
+  },
+  {
+    "id": "gel-carboidrato-eletrolitos",
+    "nome": "Gel de Carboidrato e Cápsulas de Eletrólitos",
+    "categoria": "nutricao",
+    "paraQuem": "Provas de 12K, 14K, 15K, 21K e Triathlon",
+    "motivoVale": "No semiárido a perda de sódio pelo suor é alta. Repor carboidrato e sais minerais evita câimbras na segunda metade da prova.",
+    "faixaPreco": "R$ 45 a R$ 130",
+    "destaque": "Essencial nos 21K",
+    "ofertas": [
+      {
+        "loja": "Amazon",
+        "url": "https://www.amazon.com.br/s?k=gel+carboidrato+corrida+eletrolitos"
+      },
+      {
+        "loja": "Mercado Livre",
+        "url": "https://lista.mercadolivre.com.br/gel-carboidrato-corrida"
+      }
+    ]
+  }
+]

@@ -127,10 +127,48 @@ const cupons = defineCollection({
   }),
 });
 
+const parceiros = defineCollection({
+  loader: file('src/data/parceiros.json'),
+  schema: z.object({
+    id: z.string().min(2),
+    nome: z.string().min(2),
+    segmento: z.string().min(2),
+    cidade: z.string().min(2),
+    descricao: z.string(),
+    beneficio: z.string().optional(),
+    url: z.string().url(),
+    destaque: z.boolean().default(false),
+    ativo: z.boolean().default(true),
+  }),
+});
+
+const equipamentos = defineCollection({
+  loader: file('src/data/equipamentos.json'),
+  schema: z.object({
+    id: z.string().min(2),
+    nome: z.string().min(3),
+    categoria: z.enum(['protecao-solar', 'hidratacao', 'calcados', 'relogios', 'nutricao']),
+    paraQuem: z.string(),
+    motivoVale: z.string(),
+    faixaPreco: z.string(),
+    destaque: z.string().optional(),
+    ofertas: z
+      .array(
+        z.object({
+          loja: z.enum(['Amazon', 'Mercado Livre', 'Centauro', 'Site Oficial']),
+          url: z.string().url(),
+        })
+      )
+      .min(1),
+  }),
+});
+
 export const collections = {
   corridas,
   ondeTreinar,
   assessorias,
   fotos,
   cupons,
+  parceiros,
+  equipamentos,
 };

@@ -173,6 +173,9 @@ const searchBlob = [
           href={corrida.linkInscricao}
           target="_blank"
           rel="noopener noreferrer"
+          data-track-event="inscricao_click"
+          data-track-category={corrida.plataforma || 'inscricao'}
+          data-track-label={corrida.nome}
           class:list={[
             'ui-transition inline-flex h-9 flex-1 items-center justify-center gap-1.5 rounded-lg px-3.5 text-xs font-semibold active:scale-[0.98] sm:flex-none',
             corrida.status === 'inscricoes-abertas'
